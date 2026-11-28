@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fix Make.com Google Sheets Watch Changes Loops</title>
+<meta name="description" content="Fix Make.com Google Sheets watch changes infinite loops and missed triggers. Learn to configure status columns, filters, and error handling safely.">
+<link rel="canonical" href="https://automatenaija.com/blog/make-com-google-sheets-watch-changes">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/make-com-google-sheets-watch-changes">
+<meta property="og:title" content="Fix Make.com Google Sheets Watch Changes Loops">
+<meta property="og:description" content="Fix Make.com Google Sheets watch changes infinite loops and missed triggers. Learn to configure status columns, filters, and error handling safely.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-11-28T04:33:13.670759+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fix Make.com Google Sheets Watch Changes Loops">
+<meta name="twitter:description" content="Fix Make.com Google Sheets watch changes infinite loops and missed triggers. Learn to configure status columns, filters, and error handling safely.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Fix Make.com Google Sheets Watch Changes Loops","description":"Fix Make.com Google Sheets watch changes infinite loops and missed triggers. Learn to configure status columns, filters, and error handling safely.","datePublished":"2026-11-28T04:33:13.670759+00:00","dateModified":"2026-11-28T04:33:13.670759+00:00","inLanguage":"en-NG","keywords":"make com google sheets watch changes, make com google sheets integration, make com scenario update row, make google sheets trigger not working, make com error handling","wordCount":1545,"mainEntityOfPage":"https://automatenaija.com/blog/make-com-google-sheets-watch-changes","url":"https://automatenaija.com/blog/make-com-google-sheets-watch-changes","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my Make.com Google Sheets watch changes scenario looping infinitely?","acceptedAnswer":{"@type":"Answer","text":"Your scenario loops infinitely because the module detects row edits, triggers the scenario, and then updates the row using an update module. Google Sheets sees that update as a new edit and triggers the scenario again. To stop this loop, add an Automation Status column, set an execution filter before your downstream action, and mark rows as PROCESSED at the end."}},{"@type":"Question","name":"How do I prevent Make.com scenario update row from triggering another execution?","acceptedAnswer":{"@type":"Answer","text":"To prevent an update module from re-triggering your scenario, configure a filter right after your Google Sheets trigger. Filter out rows where your tracking column equals PROCESSED or IN_PROGRESS. Alternatively, restrict your trigger module settings to watch only specific columns, ensuring updates to status or output columns fall outside the watched range."}},{"@type":"Question","name":"Why is my Make Google Sheets trigger not working after scenario updates?","acceptedAnswer":{"@type":"Answer","text":"If your trigger stops working after updates, your scenario likely hit Google API rate limits or exhausted your Make.com operations limit due to an infinite execution loop. When too many edits occur rapidly, Google Sheets temporary webhooks can be disabled. Implement status filtering and error handling directives to prevent rate limits."}},{"@type":"Question","name":"What is the best way to handle errors in Make.com Google Sheets scenarios?","acceptedAnswer":{"@type":"Answer","text":"The best approach is adding Make.com error handling directives like Resume, Ignore, or Break to modules that call external services. This prevents scenarios from stopping before updating your tracking column. By capturing errors gracefully, you prevent incomplete executions from staying in a blank state and triggering endlessly on subsequent schedule checks."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Fix</p>
+    <span class="eyebrow">Fix</span>
+    <h1>Fix Make.com Google Sheets Watch Changes Loops</h1>
+    <p class="lede">Stop your Make.com Google Sheets scenarios from running infinitely or failing to catch row updates by setting up dedicated status tracking columns and execution filters.</p>
+    <div class="post-meta">
+      <span>By the Automate Naija team</span><span>&middot;</span><span><time datetime="2026-11-28T04:33:13.670759+00:00">28 November 2026</time></span><span>&middot;</span><span>8 min read</span>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>If your scenario fails to trigger on row updates or enters an infinite loop, your Make.com Google Sheets watch changes module is reading its own updates back from the spreadsheet. To fix this, add a dedicated status tracking column, apply a filter immediately after the trigger module, and update only specific target fields.</p>
+
+<h2>Why Make.com Google Sheets Watch Changes Creates Infinite Loops</h2>
+
+<p>When you build an integration in Make.com using Google Sheets, tracking row updates is a common requirement. However, developers and automation builders often run into a frustrating loop. The Make.com Google Sheets watch changes module detects a modification in a spreadsheet row and fires the scenario. The scenario then processes data and uses a Make.com scenario update row module to write results back to that same row. Google Sheets registers this write operation as a new change, which causes the trigger module to fire again immediately.</p>
+
+<p>This creates a feedback loop that rapidly consumes your Make.com operations quota. In some cases, the system hits API rate limits, leading to a <code>make Google Sheets trigger not working</code> error where subsequent legitimate row edits are dropped entirely. The underlying issue is that the trigger module cannot automatically distinguish between an edit made by a human user and an edit made by the automated system through the Make.com Google Sheets integration.</p>
+
+<p>Can Google Sheets notify me when changes are made? Yes, Google Sheets can send notifications or fire webhooks via Make.com modules or custom Google Apps Script. However, without strict execution guards, every automated write back acts like a manual edit and triggers the scenario again.</p>
+
+<h2>Step-by-Step Fix to Prevent Infinite Trigger Loops</h2>
+
+<p>To break the infinite loop and ensure your scenario processes every genuine update reliably, follow this step-by-step setup in Make.com.</p>
+
+<ol>
+  <li><strong>Add a Status Column to Google Sheets:</strong> Open your Google Sheets document and create a dedicated tracking column, such as <code>Automation Status</code>. Leave this field empty for new or updated rows that require processing.</li>
+  <li><strong>Set Up the Watch Module:</strong> In your Make.com scenario, add the <code>Google Sheets - Watch Changes</code> module. Select your spreadsheet and worksheet. If you are watching specific columns, define the range to exclude your status column.</li>
+  <li><strong>Add a Filter After the Trigger:</strong> Click the connection line between your <code>Watch Changes</code> module and your next module to create a filter. Name the filter <code>Filter Already Processed Rows</code>. Set the condition so that <code>Automation Status</code> <em>Does not equal</em> <code>PROCESSED</code>. Also add a condition checking that <code>Automation Status</code> <em>Does not equal</em> <code>IN_PROGRESS</code>.</li>
+  <li><strong>Execute Business Logic:</strong> Place your core processing modules after the filter. This might include sending an email, calling an AI agent, or transforming payload data.</li>
+  <li><strong>Update the Status Column:</strong> End your scenario path with a <code>Google Sheets - Update a Row</code> module. Pass the <code>Row number</code> mapped from the trigger. In the <code>Automation Status</code> field, explicitly write <code>PROCESSED</code>.</li>
+</ol>
+
+<p>Because the filter evaluates before any downstream action runs, the status write-back in step 5 triggers the scenario a second time, but the filter immediately blocks it from continuing. The scenario terminates gracefully without consuming extra operations or creating an infinite loop.</p>
+
+<h2>Configuring Dedicated Status Tracking and Filters</h2>
+
+<p>To ensure robust operation across large spreadsheets, structure your filter conditions carefully inside Make.com. You can configure complex filter conditions using basic matching functions.</p>
+
+<p>For example, if your scenario takes multiple minutes to run, update the status to <code>IN_PROGRESS</code> at the start of execution before running your main logic, and then set it to <code>PROCESSED</code> at the end. Here is how your filter configuration expression should look within the Make.com setup panel:</p>
+
+<pre><code>Condition 1: Automation Status (Text operator: Equal to (case insensitive)) is Empty
+OR
+Condition 2: Automation Status (Text operator: Not equal to) is PROCESSED</code></pre>
+
+<p>If you prefer not to write back to the sheet, you can use the Google Sheets extension for webhooks or limit the watched range. By constraining the module to watch only specific columns (for example, columns A through E), edits made to column F by the Make.com scenario update row module will not trigger the Make.com Google Sheets watch changes listener.</p>
+
+<h2>Implementing Make.com Error Handling for Failed Scenarios</h2>
+
+<p>A complete fix requires proper error management. If an external API fails midway through your scenario, your scenario might stop before reaching the update module. The status column remains blank, causing Make.com to re-process the exact same row on the next scheduled run.</p>
+
+<p>You can solve this by implementing Make.com error handling directly on your action modules. Right-click any module that calls an external service and select <code>Add error handler</code>.</p>
+
+<ul>
+  <li><strong>Resume Directive:</strong> Use a <code>Resume</code> error handler to supply default values when an external service fails, allowing the scenario to complete and mark the row as <code>FAILED</code> in Google Sheets.</li>
+  <li><strong>Ignore Directive:</strong> Use an <code>Ignore</code> directive if the error is non-critical and you want the scenario to proceed directly to the final row update.</li>
+  <li><strong>Break Directive:</strong> Use a <code>Break</code> directive to store the incomplete execution in your Make.com data store for automatic retry later.</li>
+</ul>
+
+<p>If you also build workflows in other automation platforms like n8n, managing unexpected node behavior requires similar execution control patterns. For deeper troubleshooting in n8n workflows, see our guide on <a href="https://automatenaija.com/blog/n8n-workflow-succeeded-but-did-nothing">n8n workflow succeeded but did nothing</a>.</p>
+
+<h2>Tool-Specific Notes for n8n, Zapier, and Make</h2>
+
+<p>While this issue is common in the Make.com Google Sheets integration, other major automation tools encounter similar loop patterns when watching Google Sheets for edits.</p>
+
+<h3>Make.com</h3>
+<p>Make.com uses instant webhooks via the <code>Make for Google Sheets</code> add-on or polling via standard sheet modules. When configuring instant triggers, always ensure that your update module modifies a column outside the instant trigger's monitored range or that an explicit filter halts self-generated events.</p>
+
+<h3>Zapier</h3>
+<p>Zapier handles sheet updates using the <code>Updated Spreadsheet Row in Google Sheets</code> trigger. Zapier allows you to specify a <code>Trigger Column</code>. Always select a specific user-updated column rather than <code>Any Column</code> so that automated updates to secondary columns do not re-trigger your Zap.</p>
+
+<h3>n8n</h3>
+<p>In n8n, the <code>Google Sheets Trigger</code> node polls for updated rows based on a selected column. Ensure your n8n workflow uses a <code>Filter</code> or <code>If</code> node checking an updated flag before triggering sub-nodes or HTTP Requests.</p>
+
+<h2>Answers to Common Google Sheets Tracking Questions</h2>
+
+<p>When setting up row tracking and automated sheet updates, builders frequently ask how Google Sheets handles manual versus automated modifications.</p>
+
+<p><strong>Is there a way to track changes in Google Sheets?</strong><br>
+Yes. Built into Google Sheets is a native Version History feature under File > Version history. For automated tracking, you can use cell edit histories, Google Apps Script <code>onEdit</code> triggers, or Make.com scenario webhooks to capture edits in real time.</p>
+
+<p><strong>How do I change a Google Sheets from view only to make changes?</strong><br>
+If your Make.com module returns an authorization error when attempting to update a row, check your Google Sheets sharing settings. Click the <code>Share</code> button in the top right corner of the sheet and change access permissions from <code>Viewer</code> to <code>Editor</code> for the connected Google account.</p>
+
+<p><strong>How to make changes on multiple sheets in Google Sheets?</strong><br>
+In Make.com, use an <code>Iterator</code> module combined with the <code>Google Sheets - Search Rows</code> or <code>Get a Sheet</code> module. This allows you to map through multiple sheet tabs or separate spreadsheet files sequentially within a single scenario execution.</p>
+
+<h2>Summary and Best Practices</h2>
+
+<p>Preventing loop failures with your Make.com Google Sheets watch changes module comes down to strict execution control. By establishing an <code>Automation Status</code> column, applying a strict filter before processing, and configuring standard error handling, you ensure your scenarios execute cleanly without burning through operations quota or dropping row edits.</p>
+
+<p>Learn to build reliable, high-performing automations with <a href="https://automatenaija.com">Automate Naija</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Why is my Make.com Google Sheets watch changes scenario looping infinitely?</h3>
+      <p>Your scenario loops infinitely because the module detects row edits, triggers the scenario, and then updates the row using an update module. Google Sheets sees that update as a new edit and triggers the scenario again. To stop this loop, add an Automation Status column, set an execution filter before your downstream action, and mark rows as PROCESSED at the end.</p>
+      <h3>How do I prevent Make.com scenario update row from triggering another execution?</h3>
+      <p>To prevent an update module from re-triggering your scenario, configure a filter right after your Google Sheets trigger. Filter out rows where your tracking column equals PROCESSED or IN_PROGRESS. Alternatively, restrict your trigger module settings to watch only specific columns, ensuring updates to status or output columns fall outside the watched range.</p>
+      <h3>Why is my Make Google Sheets trigger not working after scenario updates?</h3>
+      <p>If your trigger stops working after updates, your scenario likely hit Google API rate limits or exhausted your Make.com operations limit due to an infinite execution loop. When too many edits occur rapidly, Google Sheets temporary webhooks can be disabled. Implement status filtering and error handling directives to prevent rate limits.</p>
+      <h3>What is the best way to handle errors in Make.com Google Sheets scenarios?</h3>
+      <p>The best approach is adding Make.com error handling directives like Resume, Ignore, or Break to modules that call external services. This prevents scenarios from stopping before updating your tracking column. By capturing errors gracefully, you prevent incomplete executions from staying in a blank state and triggering endlessly on subsequent schedule checks.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>A new fix lands here every morning, picked from what builders are stuck on right now.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
