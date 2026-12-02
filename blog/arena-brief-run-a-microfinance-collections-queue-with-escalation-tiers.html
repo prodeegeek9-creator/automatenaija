@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microfinance Collections Queue with Escalation in Zapier</title>
+<meta name="description" content="How to run a microfinance collections queue with escalation tiers in Zapier: dedupe, reminder tiers, officer queues and contact logs, from an Arena brief.">
+<link rel="canonical" href="https://automatenaija.com/blog/arena-brief-run-a-microfinance-collections-queue-with-escalation-tiers">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/arena-brief-run-a-microfinance-collections-queue-with-escalation-tiers">
+<meta property="og:title" content="Microfinance Collections Queue with Escalation in Zapier">
+<meta property="og:description" content="How to run a microfinance collections queue with escalation tiers in Zapier: dedupe, reminder tiers, officer queues and contact logs, from an Arena brief.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-12-02T09:57:16.049156+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Microfinance Collections Queue with Escalation in Zapier">
+<meta name="twitter:description" content="How to run a microfinance collections queue with escalation tiers in Zapier: dedupe, reminder tiers, officer queues and contact logs, from an Arena brief.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Microfinance Collections Queue with Escalation in Zapier","description":"How to run a microfinance collections queue with escalation tiers in Zapier: dedupe, reminder tiers, officer queues and contact logs, from an Arena brief.","datePublished":"2026-12-02T09:57:16.049156+00:00","dateModified":"2026-12-02T09:57:16.049156+00:00","inLanguage":"en-NG","keywords":"run microfinance collections queue escalation zapier","wordCount":1020,"mainEntityOfPage":"https://automatenaija.com/blog/arena-brief-run-a-microfinance-collections-queue-with-escalation-tiers","url":"https://automatenaija.com/blog/arena-brief-run-a-microfinance-collections-queue-with-escalation-tiers","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a collections escalation tier?","acceptedAnswer":{"@type":"Answer","text":"It is a stage in how a lender follows up an overdue loan, each with its own actions. An early tier might mean a friendly WhatsApp reminder, a later one a call from an officer, then a field visit, and finally legal action. Clear rules decide when an account moves up, so similar customers are treated the same way."}},{"@type":"Question","name":"How do you stop officers contacting the same customer twice?","acceptedAnswer":{"@type":"Answer","text":"Give every loan one stable identifier, assign it to one officer in the daily queue, and check the contact log before any message or call is made. If the customer was contacted recently, the system skips them. Logging every contact with its result is what makes this check possible."}},{"@type":"Question","name":"Can Zapier handle thousands of loan records?","acceptedAnswer":{"@type":"Answer","text":"Yes, with care. Keep the data in a database such as Supabase rather than Zapier Storage, process records in batches, and keep each Code by Zapier step small, because code steps have time limits. Task usage grows with volume, so estimate monthly task counts and include them in the client's running costs."}},{"@type":"Question","name":"Should collections messages be sent automatically?","acceptedAnswer":{"@type":"Answer","text":"Routine reminders can be, using templates the lender has approved, within agreed contact hours. Serious steps such as field visits or legal escalation should need a person's approval. Automation should make collections more consistent and better recorded, not more aggressive."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Explainer</p>
+    <span class="eyebrow">Explainer</span>
+    <h1>Microfinance Collections Queue with Escalation in Zapier</h1>
+    <p class="lede">An Arena brief about a microfinance bank chasing 380 new overdue loans a month by memory, and how a Zapier system turns that into fair, logged daily queues.</p>
+    <div class="post-meta">
+      <span>By the <a href="../about.html">Automate Naija team</a></span><span>&middot;</span><span><time datetime="2026-12-02T09:57:16.049156+00:00">2 December 2026</time></span><span>&middot;</span><span>5 min read</span><span>&middot;</span><a href="../editorial.html">How we write guides</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>This expert Arena brief asks builders to run a microfinance collections queue with escalation tiers in Zapier. Overdue loans are cleaned and deduplicated, moved through reminder tiers by clear rules, shared out to officers as daily queues, and every contact is logged, so nobody is called twice by mistake and every escalation can be explained.</p>
+
+<h2>The business behind the brief</h2>
+<p>The brief's lender, Ilorin Microfinance Bank, is an Arena scenario: about 4,200 active loans, with roughly 380 entering delinquency every month, and six collections officers who call customers and sometimes visit. Each overdue account takes about 1.5 staff hours a month to chase by hand, and a field visit costs around ₦3,800.</p>
+<p>The brief describes the problems: overdue accounts tracked in spreadsheets and by memory, ad hoc reminders, officers calling the same customer, no consistent rule for when an account escalates, and no reliable record of who contacted whom. The bank estimates ₦630,000 to ₦1,050,000 a month in recoveries lost to missed or badly timed reminders, and around 360 staff hours wasted on duplicate contacts and manual queueing. Poorly documented contact attempts are also a regulatory risk.</p>
+
+<h2>What the automation has to do</h2>
+<ul>
+<li>Ingest overdue accounts from a CSV drop or webhook, clean names, phones and amounts, and compute a stable <code>loan_hash</code> so the same loan is never queued twice.</li>
+<li>Apply written collections rules to place each loan in a tier, from a gentle reminder up to field visit or legal.</li>
+<li>Build daily queues per officer within each officer's capacity, and send reminders by WhatsApp and email.</li>
+<li>Log every call, message and visit to <code>contact_logs</code>, with the result.</li>
+<li>Route manual escalations through an approvals Zap, and retry transient failures through an error handler Zap.</li>
+</ul>
+
+<h2>How to approach the build</h2>
+<ol>
+<li><strong>Make ingestion idempotent.</strong> Whether a loan arrives by CSV or webhook, canonicalise the account number, phone and amount in <code>Code by Zapier</code>, hash them, and upsert into <code>loans_raw</code> by that hash. Importing yesterday's file again should change nothing.</li>
+<li><strong>Write rules as data.</strong> Keep collections rules in the <code>collections_rules</code> table, with descriptions and weights, rather than hidden inside code. The head of operations can then read, discuss and change them.</li>
+<li><strong>Score and tier in one place.</strong> A code step reads days overdue, amount, previous contact results and broken promises, and returns a tier with the reason. Record each tier change with a timestamp in <code>loans_status</code>.</li>
+<li><strong>Assign queues fairly.</strong> A scheduled Zap builds each morning's queue, respecting each officer's shift and daily capacity, and keeps a customer with the same officer where possible. Write the queue to the <code>CollectionsQueue</code> sheet officers already use.</li>
+<li><strong>Log everything, block repeats.</strong> Before any message is sent, check <code>contact_logs</code> for a recent contact on the same loan. After it is sent, log it. This one rule ends the "three officers called me today" complaint.</li>
+<li><strong>Keep humans on the serious steps.</strong> Moving an account to legal or field action goes through the approvals Zap, so a person signs it off and the decision is recorded.</li>
+</ol>
+
+<h2>The hard parts</h2>
+<h3>Deterministic escalation</h3>
+<p>"Escalate when it feels right" is how customers end up treated differently for the same debt. The brief asks for rules that always give the same tier for the same facts. That makes collections fairer for customers, easier to defend to regulators, and easier to improve, because you can see exactly which rule moved an account.</p>
+<h3>Bad contact data</h3>
+<p>Duplicate customers and wrong numbers are a large part of the wasted hours. Normalise Nigerian phone numbers to one format before hashing or comparing them, and log a <code>wrong_number</code> result so the number stops being called and the account goes to the data exceptions list.</p>
+<h3>Tone and the law</h3>
+<p>Collections messages must be firm without being threatening, and contact should happen at reasonable hours. Put the message templates and contact windows in the notes for the client to approve. Automation makes it easy to send a bad message to thousands of people at once.</p>
+
+<h2>What our graders look for</h2>
+<ul>
+<li><strong>Trigger and idempotent ingestion (25%):</strong> loan_hash upserts and run audit.</li>
+<li><strong>Normalisation, validation, duplicates and exceptions (20%).</strong></li>
+<li><strong>Tier scoring, rules and status updates (20%).</strong></li>
+<li><strong>Officer assignment, daily queues and notifications (20%).</strong></li>
+<li><strong>Contact logging, approvals, payments and error retries (15%).</strong></li>
+</ul>
+
+<h2>Pricing and pitching this job</h2>
+<p>The brief values this at USD 800 to 2,500 for setup plus USD 300 to 1,200 a month. Lead with the bank's own numbers: hundreds of officer hours a month back, recoveries that would otherwise be lost, and a complete contact record for every account. For a regulated lender, that audit trail alone is often what gets the project approved.</p>
+
+<p>New Arena briefs drop every Monday in the app at <a href="https://app.automatenaija.com/login">app.automatenaija.com</a>, and every Beginner brief is free, so pick one and build it this week.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is a collections escalation tier?</h3>
+      <p>It is a stage in how a lender follows up an overdue loan, each with its own actions. An early tier might mean a friendly WhatsApp reminder, a later one a call from an officer, then a field visit, and finally legal action. Clear rules decide when an account moves up, so similar customers are treated the same way.</p>
+      <h3>How do you stop officers contacting the same customer twice?</h3>
+      <p>Give every loan one stable identifier, assign it to one officer in the daily queue, and check the contact log before any message or call is made. If the customer was contacted recently, the system skips them. Logging every contact with its result is what makes this check possible.</p>
+      <h3>Can Zapier handle thousands of loan records?</h3>
+      <p>Yes, with care. Keep the data in a database such as Supabase rather than Zapier Storage, process records in batches, and keep each Code by Zapier step small, because code steps have time limits. Task usage grows with volume, so estimate monthly task counts and include them in the client's running costs.</p>
+      <h3>Should collections messages be sent automatically?</h3>
+      <p>Routine reminders can be, using templates the lender has approved, within agreed contact hours. Serious steps such as field visits or legal escalation should need a person's approval. Automation should make collections more consistent and better recorded, not more aggressive.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>More guides on building, fixing and shipping automations with n8n, Make and Zapier.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a><a href="../editorial.html">Editorial policy</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
