@@ -337,6 +337,12 @@
 
   function renderLive(d, builds, s){
     var shows = d.showcase || [];
+    // Nothing public to show: leave the section hidden rather than ship empty
+    // tables to visitors and crawlers.
+    if(!shows.length && !((d.leaders || {}).all_time || []).length){
+      Array.prototype.forEach.call(document.querySelectorAll('a[href="#live"]'), function(a){ a.hidden = true; });
+      return;
+    }
     var sum = $('summary');
     [[s.builders, 'Builders'], [s.builds_graded, 'Graded builds'], [s.credentials, 'Credentials issued'], [s.squads, 'Squads']].forEach(function(x){
       var c = el('div');
@@ -346,6 +352,12 @@
     });
 
     var log = $('log');
+    if(!shows.length){
+      var none = el('tr'), td = el('td', 'empty', 'No public builds graded yet this week. A build shows here once it passes the grader and its builder makes their portfolio public.');
+      td.colSpan = 5;
+      none.appendChild(td);
+      log.appendChild(none);
+    }
     shows.forEach(function(x){
       var tr = el('tr');
       var st = el('td', 'c-st'), pill = el('span', 'st');
