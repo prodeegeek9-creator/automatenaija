@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reply to Customers in Hausa, Yoruba or Igbo with AI and n8n</title>
+<meta name="description" content="How to reply to customers in Hausa, Yoruba or Igbo with AI on WhatsApp using n8n, with safe auto-replies and human approval, from one of our Arena briefs.">
+<link rel="canonical" href="https://automatenaija.com/blog/arena-brief-reply-to-customers-in-hausa-yoruba-or-igbo-with-ai-n8n">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/arena-brief-reply-to-customers-in-hausa-yoruba-or-igbo-with-ai-n8n">
+<meta property="og:title" content="Reply to Customers in Hausa, Yoruba or Igbo with AI and n8n">
+<meta property="og:description" content="How to reply to customers in Hausa, Yoruba or Igbo with AI on WhatsApp using n8n, with safe auto-replies and human approval, from one of our Arena briefs.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-12-02T09:52:07.900568+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reply to Customers in Hausa, Yoruba or Igbo with AI and n8n">
+<meta name="twitter:description" content="How to reply to customers in Hausa, Yoruba or Igbo with AI on WhatsApp using n8n, with safe auto-replies and human approval, from one of our Arena briefs.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Reply to Customers in Hausa, Yoruba or Igbo with AI and n8n","description":"How to reply to customers in Hausa, Yoruba or Igbo with AI on WhatsApp using n8n, with safe auto-replies and human approval, from one of our Arena briefs.","datePublished":"2026-12-02T09:52:07.900568+00:00","dateModified":"2026-12-02T09:52:07.900568+00:00","inLanguage":"en-NG","keywords":"reply customers hausa yoruba igbo n8n","wordCount":1088,"mainEntityOfPage":"https://automatenaija.com/blog/arena-brief-reply-to-customers-in-hausa-yoruba-or-igbo-with-ai-n8n","url":"https://automatenaija.com/blog/arena-brief-reply-to-customers-in-hausa-yoruba-or-igbo-with-ai-n8n","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can AI reply accurately in Hausa, Yoruba and Igbo?","acceptedAnswer":{"@type":"Answer","text":"Current models handle all three, but quality varies with the topic and the model, and you should not assume it is perfect. Ground replies in your own FAQ, keep the wording simple, and have fluent staff review drafts during the first weeks. Use what they correct to improve the FAQ before letting more replies go out automatically."}},{"@type":"Question","name":"Which messages should never be answered automatically?","acceptedAnswer":{"@type":"Answer","text":"Anything that commits money or carries risk: refunds, returns, warranty claims, price negotiation and complaints. Agree the list with the business owner. For these, the AI can still draft a reply in the right language to save staff time, but a person approves it before it is sent."}},{"@type":"Question","name":"How does the bot know which language the customer used?","acceptedAnswer":{"@type":"Answer","text":"The AI model detects it as part of the same call that drafts the reply, and returns it as a field in its structured output. Store it against the customer's phone number so future messages and staff replies start in the right language, and treat mixed or unclear language as a reason to lower confidence."}},{"@type":"Question","name":"Why use temperature 0 for customer replies?","acceptedAnswer":{"@type":"Answer","text":"Temperature 0 makes the model's output as consistent as possible, so the same question gets the same answer. For a business, predictability matters more than variety: staff need to trust what the bot says, and consistent behaviour is far easier to test, review and improve than creative answers that change every time."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Explainer</p>
+    <span class="eyebrow">Explainer</span>
+    <h1>Reply to Customers in Hausa, Yoruba or Igbo with AI and n8n</h1>
+    <p class="lede">An Arena brief about a Lagos phone shop whose WhatsApp fills up in three languages, and how to build an n8n first responder that knows when not to answer.</p>
+    <div class="post-meta">
+      <span>By the <a href="../about.html">Automate Naija team</a></span><span>&middot;</span><span><time datetime="2026-12-02T09:52:07.900568+00:00">2 December 2026</time></span><span>&middot;</span><span>5 min read</span><span>&middot;</span><a href="../editorial.html">How we write guides</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>This Arena brief asks builders to reply to customers in Hausa, Yoruba or Igbo with AI, using n8n and WhatsApp, for a phone shop in Ikeja. The bot detects the customer's language, drafts a reply from the shop's own FAQ, sends simple answers on its own, and holds anything sensitive for a staff member to approve.</p>
+
+<h2>The business behind the brief</h2>
+<p>The brief's shop, Prime Phones, is an Arena scenario: a retail phone shop handling sales, warranties and accessories, with one WhatsApp number receiving 50 to 150 messages a day, many of them in Hausa, Yoruba or Igbo. Two sales staff share the chat between serving walk-in customers.</p>
+<p>Messages pile up outside business hours and whenever both staff are on the shop floor. Staff spend 8 to 12 hours a week on replies, and the brief estimates about ₦70,000 a month in missed or delayed sales to faster competitors. Language makes it worse: the staff are fluent in two of the three languages, so customers writing in the third wait longest. Anyone who has sold in Lagos knows the customer who does not get a quick answer has already messaged the next shop.</p>
+
+<h2>What the automation has to do</h2>
+<ul>
+<li>Receive WhatsApp messages through GreenAPI, ignore duplicates and log everything.</li>
+<li>Detect the language and draft a reply in that language, grounded in the shop's FAQ and policies.</li>
+<li>Return structured output: language, reply, confidence and a sensitive flag.</li>
+<li>Send the reply automatically only when the message is routine and the model is confident.</li>
+<li>Escalate returns, warranty claims, refunds, complaints and price negotiation to staff, who can approve or edit the draft before it goes out.</li>
+</ul>
+
+<h2>How to approach the build</h2>
+<ol>
+<li><strong>Normalise and deduplicate.</strong> A <code>Code</code> node turns GreenAPI's payload into a fixed set of fields, and a lookup on the <code>Logs</code> tab by message ID stops repeats. A customer who receives the same answer twice notices.</li>
+<li><strong>Ground the model in the shop's own answers.</strong> Pass the relevant rows of the <code>FAQ</code> tab into the prompt and instruct the model to answer only from them. A reply in perfect Yoruba is worthless if it quotes a price the shop never set.</li>
+<li><strong>Ask for structure, at temperature 0.</strong> Use a JSON schema with <code>language</code>, <code>reply</code>, <code>confidence</code> and <code>sensitive</code>. A structured answer is something the workflow can make decisions on; free text is not.</li>
+<li><strong>Decide with rules, not with the model.</strong> An <code>If</code> node sends the reply only when <code>sensitive</code> is false and confidence is above your threshold. Also check for keywords such as refund or warranty yourself, as a second line of defence.</li>
+<li><strong>Build the approval loop as a second workflow.</strong> Escalations go to the <code>Escalations</code> tab and to staff by email, with links that call a second webhook. Staff approve the draft as it is, or edit it, and the final text goes out through GreenAPI with the ticket updated.</li>
+<li><strong>Remember each customer's language.</strong> Store the detected language in the <code>Customers</code> tab, so staff replies and future messages start in the right language.</li>
+</ol>
+
+<h2>The hard parts</h2>
+<h3>Mixed language is normal</h3>
+<p>One of the brief's test messages is "I fit give me better price for two phones?", English with pidgin, and a negotiation. Real customers switch languages mid-sentence. The safe design treats uncertainty as a reason to escalate, and treats price negotiation as sensitive whatever language it arrives in.</p>
+<h3>Quality you cannot check yourself</h3>
+<p>If you do not speak all three languages, you cannot fully judge the drafts. That is a strong argument for the approval flow: in the first weeks, staff who speak each language review what the bot would have sent, and the FAQ is improved until auto-replies are trustworthy. Tell the client this plainly. It is part of a responsible launch, not a weakness.</p>
+<h3>Choosing what counts as sensitive</h3>
+<p>The brief lists returns, warranty claims, price negotiation, refunds and complaints. Each one either commits the shop to money or risks an angry customer. Writing that list down, and agreeing it with the owner, is as important as any node on the canvas.</p>
+
+<h2>What our graders look for</h2>
+<ul>
+<li><strong>Workflow structure, deduplication and node naming (20%):</strong> a canvas another builder could maintain.</li>
+<li><strong>Deterministic OpenAI setup with FAQ grounding and JSON output (20%).</strong></li>
+<li><strong>Automatic reply path with Logs and Customers updates (20%):</strong> routine questions answered in the right language.</li>
+<li><strong>Escalation and staff approval end to end (30%):</strong> the largest share, because it is what keeps the shop safe.</li>
+<li><strong>Documentation (10%):</strong> notes covering a technical issue, why human approval exists, and pricing.</li>
+</ul>
+
+<h2>Pricing and pitching this job</h2>
+<p>The brief values this at $250 to $600 fixed. The pitch is speed and reach: every customer gets an answer in their own language within seconds, at any hour, and the owner keeps control of anything involving money or complaints. Show the four test messages, two answered automatically in Hausa and Yoruba, two correctly held for approval, and the value is obvious.</p>
+
+<p>New Arena briefs drop every Monday in the app at <a href="https://app.automatenaija.com/login">app.automatenaija.com</a>, and every Beginner brief is free, so pick one and build it this week.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Can AI reply accurately in Hausa, Yoruba and Igbo?</h3>
+      <p>Current models handle all three, but quality varies with the topic and the model, and you should not assume it is perfect. Ground replies in your own FAQ, keep the wording simple, and have fluent staff review drafts during the first weeks. Use what they correct to improve the FAQ before letting more replies go out automatically.</p>
+      <h3>Which messages should never be answered automatically?</h3>
+      <p>Anything that commits money or carries risk: refunds, returns, warranty claims, price negotiation and complaints. Agree the list with the business owner. For these, the AI can still draft a reply in the right language to save staff time, but a person approves it before it is sent.</p>
+      <h3>How does the bot know which language the customer used?</h3>
+      <p>The AI model detects it as part of the same call that drafts the reply, and returns it as a field in its structured output. Store it against the customer's phone number so future messages and staff replies start in the right language, and treat mixed or unclear language as a reason to lower confidence.</p>
+      <h3>Why use temperature 0 for customer replies?</h3>
+      <p>Temperature 0 makes the model's output as consistent as possible, so the same question gets the same answer. For a business, predictability matters more than variety: staff need to trust what the bot says, and consistent behaviour is far easier to test, review and improve than creative answers that change every time.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>More guides on building, fixing and shipping automations with n8n, Make and Zapier.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a><a href="../editorial.html">Editorial policy</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
