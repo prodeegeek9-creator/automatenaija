@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Record Gas Cylinder Refills and Email Stock Reports in Make</title>
+<meta name="description" content="How to record gas cylinder refills, keep a running stock balance and email a daily report with Make.com and Google Sheets. A beginner Arena brief, explained.">
+<link rel="canonical" href="https://automatenaija.com/blog/arena-brief-record-gas-cylinder-refills-and-email-a-daily-stock-report">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/arena-brief-record-gas-cylinder-refills-and-email-a-daily-stock-report">
+<meta property="og:title" content="Record Gas Cylinder Refills and Email Stock Reports in Make">
+<meta property="og:description" content="How to record gas cylinder refills, keep a running stock balance and email a daily report with Make.com and Google Sheets. A beginner Arena brief, explained.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-12-02T09:58:29.716253+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Record Gas Cylinder Refills and Email Stock Reports in Make">
+<meta name="twitter:description" content="How to record gas cylinder refills, keep a running stock balance and email a daily report with Make.com and Google Sheets. A beginner Arena brief, explained.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Record Gas Cylinder Refills and Email Stock Reports in Make","description":"How to record gas cylinder refills, keep a running stock balance and email a daily report with Make.com and Google Sheets. A beginner Arena brief, explained.","datePublished":"2026-12-02T09:58:29.716253+00:00","dateModified":"2026-12-02T09:58:29.716253+00:00","inLanguage":"en-NG","keywords":"record gas cylinder refills email make.com","wordCount":1030,"mainEntityOfPage":"https://automatenaija.com/blog/arena-brief-record-gas-cylinder-refills-and-email-a-daily-stock-report","url":"https://automatenaija.com/blog/arena-brief-record-gas-cylinder-refills-and-email-a-daily-stock-report","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Make.com keep a running stock balance in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Store the current stock in a settings tab, and each time a sale row is added, read that value, subtract what was sold and write the new figure back. Turn on sequential processing so two sales arriving together cannot both read the same old balance and overwrite each other."}},{"@type":"Question","name":"How do I send a daily report at a fixed time in Make.com?","acceptedAnswer":{"@type":"Answer","text":"Set the scenario's schedule to run once a day at the closing time, and make sure your timezone is set to Africa/Lagos. The scenario searches for that day's rows, adds up the totals, reads the stock left and sends the email through the Gmail module."}},{"@type":"Question","name":"Do shop staff need to learn Make.com?","acceptedAnswer":{"@type":"Answer","text":"No. Staff keep doing what they already do, adding a row for each sale or filling in a Google Form. The scenarios run in the background. Only whoever maintains the automation needs Make.com access, and the owner just reads the daily email and, if needed, changes settings in the sheet."}},{"@type":"Question","name":"What should I add after the basic build?","acceptedAnswer":{"@type":"Answer","text":"A low stock alert is the most useful next step: when the stock falls below a reorder level stored in settings, send the owner a WhatsApp or email warning. A weekly summary comparing sales by cylinder size is another good upgrade that helps with purchasing decisions."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Explainer</p>
+    <span class="eyebrow">Explainer</span>
+    <h1>Record Gas Cylinder Refills and Email Stock Reports in Make</h1>
+    <p class="lede">A beginner Arena brief about an Ibadan gas retailer who counts stock by hand every night, and two small Make.com scenarios that do it for him.</p>
+    <div class="post-meta">
+      <span>By the <a href="../about.html">Automate Naija team</a></span><span>&middot;</span><span><time datetime="2026-12-02T09:58:29.716253+00:00">2 December 2026</time></span><span>&middot;</span><span>5 min read</span><span>&middot;</span><a href="../editorial.html">How we write guides</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>This beginner Arena brief asks builders to record gas cylinder refills and email a daily stock report with Make.com and Google Sheets, for a neighbourhood gas retailer in Ibadan. Each sale logged in a sheet updates the stock automatically, and at closing time the owner receives one short email with the day's totals and the gas left.</p>
+
+<h2>The business behind the brief</h2>
+<p>The brief describes Sola Gas and Refill, an Arena scenario: a cooking gas retailer in Bodija that buys in bulk and refills customers' cylinders of different sizes for households and small restaurants. It sells 30 to 50 cylinders on a typical day, roughly 600 to 1,000 kg of gas a week.</p>
+<p>Sales go into a handwritten ledger, sometimes copied into a Google Sheet. At closing, the owner and his assistant spend 20 to 40 minutes counting stock and adding up sales, time the brief values at ₦2,400 to ₦4,800 a day. Counting mistakes cause missing stock, customer disputes and late reorders, and a single miscount can cost ₦3,000 to ₦10,000 in margin before anyone notices.</p>
+
+<h2>What the automation has to do</h2>
+<p>The brief keeps the shop's current habit: staff carry on adding a row per sale, through a Google Form or directly in the sheet. Two Make.com scenarios do the rest:</p>
+<ul>
+<li><strong>Scenario A</strong> picks up each new sale, gives it a Refill ID, calculates the kilograms sold and the stock left, writes those back to the row, and updates the stock figure in a settings tab.</li>
+<li><strong>Scenario B</strong> runs at closing time, totals the day's cylinders, kilograms and sales value, reads the stock left, and emails a short report to the owner.</li>
+</ul>
+
+<h2>How to approach the build</h2>
+<ol>
+<li><strong>Watch for new rows.</strong> Start Scenario A with the Google Sheets <code>Watch Rows</code> module on the <code>Refills</code> tab. While testing, limit it to one row per run so you can see each step clearly.</li>
+<li><strong>Prepare the data in one place.</strong> A <code>Set multiple variables</code> module creates the Refill ID and timestamp, cleans the phone number, and converts kilograms per cylinder, quantity and amount to numbers with <code>parseNumber</code>. Kilograms sold is kilograms per cylinder times quantity.</li>
+<li><strong>Read the settings.</strong> A <code>Search Rows</code> module reads <code>BusinessSettings</code>: business name, report email, timezone, opening stock and closing time. Values the owner may want to change live in the sheet, not inside the scenario.</li>
+<li><strong>Update the stock.</strong> Subtract the kilograms sold from the current stock, write the Refill ID and stock after the sale back to the sale's row with <code>Update a Row</code>, and update the stock value in settings.</li>
+<li><strong>Build the daily report.</strong> Scenario B is scheduled for the closing time. It searches the day's rows, totals them with a <code>Numeric Aggregator</code> or array functions, reads the current stock, and sends the report through the Gmail <code>Send an Email</code> module. Finally it writes a short audit note to settings.</li>
+</ol>
+
+<h2>The hard parts, even at beginner level</h2>
+<h3>"Today" depends on the timezone</h3>
+<p>If your Make.com account or a date function uses UTC, a sale at 11:30pm in Ibadan can count towards the wrong day. Store the timezone in settings, set your scenario's timezone to Africa/Lagos, and pass it to <code>formatDate</code> when you compare dates. The rubric gives marks specifically for timezone-aware totals.</p>
+<h3>Two sales at once</h3>
+<p>If two rows arrive together and both read the same stock before either writes back, one sale disappears from the balance. Turning on sequential processing in the scenario settings makes Make.com handle runs one after another. Explaining why you did it in your notes is the kind of thinking graders look for.</p>
+<h3>Text that looks like a number</h3>
+<p>"12.5" from a form is text until you convert it. Multiply text and you get an error or a wrong result. Convert once, at the start, and use the converted values everywhere after.</p>
+
+<h2>What our graders look for</h2>
+<ul>
+<li><strong>Scenario A (40%):</strong> correct modules, conversions, validation and the stock update.</li>
+<li><strong>Scenario B (30%):</strong> the schedule, timezone-aware daily totals, the email and the audit note.</li>
+<li><strong>Sheet structure and a correct test row (15%):</strong> one 12.5 kg cylinder sale should leave exactly 12.5 kg less in stock.</li>
+<li><strong>Notes and a sanitised scenario export (15%):</strong> no credentials in what you submit.</li>
+</ul>
+
+<h2>Pricing and pitching this job</h2>
+<p>The brief values this at $60 to $150 fixed. It is a small build with a clear story for a small business owner: no more counting at closing time, a report in his inbox every evening, and stock figures he can trust when deciding when to reorder. It also makes a good first paid job, and an easy upgrade later, such as a WhatsApp alert when stock falls below a reorder level.</p>
+
+<p>New Arena briefs drop every Monday in the app at <a href="https://app.automatenaija.com/login">app.automatenaija.com</a>, and every Beginner brief is free, so pick one and build it this week.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Can Make.com keep a running stock balance in Google Sheets?</h3>
+      <p>Yes. Store the current stock in a settings tab, and each time a sale row is added, read that value, subtract what was sold and write the new figure back. Turn on sequential processing so two sales arriving together cannot both read the same old balance and overwrite each other.</p>
+      <h3>How do I send a daily report at a fixed time in Make.com?</h3>
+      <p>Set the scenario's schedule to run once a day at the closing time, and make sure your timezone is set to Africa/Lagos. The scenario searches for that day's rows, adds up the totals, reads the stock left and sends the email through the Gmail module.</p>
+      <h3>Do shop staff need to learn Make.com?</h3>
+      <p>No. Staff keep doing what they already do, adding a row for each sale or filling in a Google Form. The scenarios run in the background. Only whoever maintains the automation needs Make.com access, and the owner just reads the daily email and, if needed, changes settings in the sheet.</p>
+      <h3>What should I add after the basic build?</h3>
+      <p>A low stock alert is the most useful next step: when the stock falls below a reorder level stored in settings, send the owner a WhatsApp or email warning. A weekly summary comparing sales by cylinder size is another good upgrade that helps with purchasing decisions.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>More guides on building, fixing and shipping automations with n8n, Make and Zapier.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a><a href="../editorial.html">Editorial policy</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
