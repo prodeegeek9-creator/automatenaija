@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run an Ajo on WhatsApp That Tracks and Reminds, with n8n</title>
+<meta name="description" content="How to run an ajo that tracks contributions, reminds members and flags defaulters with n8n and WhatsApp, explained through one of our Arena briefs.">
+<link rel="canonical" href="https://automatenaija.com/blog/arena-brief-run-an-ajo-that-tracks-reminds-and-flags-defaulters">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/arena-brief-run-an-ajo-that-tracks-reminds-and-flags-defaulters">
+<meta property="og:title" content="Run an Ajo on WhatsApp That Tracks and Reminds, with n8n">
+<meta property="og:description" content="How to run an ajo that tracks contributions, reminds members and flags defaulters with n8n and WhatsApp, explained through one of our Arena briefs.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-12-02T09:51:02.187004+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run an Ajo on WhatsApp That Tracks and Reminds, with n8n">
+<meta name="twitter:description" content="How to run an ajo that tracks contributions, reminds members and flags defaulters with n8n and WhatsApp, explained through one of our Arena briefs.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Run an Ajo on WhatsApp That Tracks and Reminds, with n8n","description":"How to run an ajo that tracks contributions, reminds members and flags defaulters with n8n and WhatsApp, explained through one of our Arena briefs.","datePublished":"2026-12-02T09:51:02.187004+00:00","dateModified":"2026-12-02T09:51:02.187004+00:00","inLanguage":"en-NG","keywords":"run ajo that tracks reminds n8n","wordCount":1215,"mainEntityOfPage":"https://automatenaija.com/blog/arena-brief-run-an-ajo-that-tracks-reminds-and-flags-defaulters","url":"https://automatenaija.com/blog/arena-brief-run-an-ajo-that-tracks-reminds-and-flags-defaulters","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can an ajo or esusu really be automated?","acceptedAnswer":{"@type":"Answer","text":"The money handling stays human, but the record keeping can be automated completely. Payments are still collected by the collector, who records each one with a short WhatsApp command. The system then keeps balances, works out whose turn it is, sends reminders, issues receipts and flags defaulters, which is the work that currently fills the notebook."}},{"@type":"Question","name":"Do members need to install an app?","acceptedAnswer":{"@type":"Answer","text":"No. Members use the WhatsApp they already have. They send BALANCE to see what they have paid and when their turn is, or SCHEDULE to see the rotation. The automation answers through a WhatsApp number connected with GreenAPI, so nothing new has to be installed or learned."}},{"@type":"Question","name":"Should I use Google Sheets or Supabase for an ajo system?","acceptedAnswer":{"@type":"Answer","text":"Either works for a few groups, and the brief asks you to justify your choice. Sheets is easy for the collector to read and correct. Supabase handles more groups, enforces unique payment references and makes duplicate checks reliable. Many builders store data in Supabase and give the collector a read-only sheet view."}},{"@type":"Question","name":"How do I stop the same reminder being sent twice?","acceptedAnswer":{"@type":"Answer","text":"Log every message with the member, cycle and reminder type, and check that log before sending. If a matching entry exists for today, skip it. That makes the reminder workflow safe to run twice, which matters because schedules sometimes fire again after a restart, and members lose trust quickly in a bot that nags them for money they already paid."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Explainer</p>
+    <span class="eyebrow">Explainer</span>
+    <h1>Run an Ajo on WhatsApp That Tracks and Reminds, with n8n</h1>
+    <p class="lede">An Arena brief about a thrift collector whose whole business lives in one notebook, and how to rebuild her ajo as an n8n system members can check on WhatsApp.</p>
+    <div class="post-meta">
+      <span>By the <a href="../about.html">Automate Naija team</a></span><span>&middot;</span><span><time datetime="2026-12-02T09:51:02.187004+00:00">2 December 2026</time></span><span>&middot;</span><span>6 min read</span><span>&middot;</span><a href="../editorial.html">How we write guides</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>This Arena brief asks builders to run an ajo that tracks contributions, reminds members and flags defaulters by itself, using n8n and WhatsApp. It replaces a thrift collector's notebook with a system where members check their own balance by message, reminders go out on time, and the collector only steps in when money is late or a payout is due.</p>
+
+<h2>The business behind the brief</h2>
+<p>The brief follows Mrs Adeyemi, an Arena scenario based on a familiar Nigerian business: a thrift collector at Oyingbo market running three ajo groups. One has 12 traders paying ₦20,000 a week, one has 10 paying ₦10,000 a week, and one has 15 civil servants paying ₦50,000 a month. Every member pays every cycle, and one member collects the whole pot, in an agreed order, until everyone has collected once.</p>
+<p>The system runs on trust, and the trust is held together by her notebook. Transfers get written down; cash paid at a shop gets written down later, if she remembers. She calls members one by one to remind them. The failures the brief lists are the ones every ajo fears: disputed payments, a member who stops paying after collecting their payout and is not noticed for three weeks, confusion when someone leaves mid-rotation, and an argument over a turn swap that has run since March. She has turned down new groups because the admin is too much.</p>
+
+<h2>What the automation has to do</h2>
+<p>The brief is specific about the rules, which is what makes it a good exercise. In summary:</p>
+<ul>
+<li>Model groups, members, cycles, contributions and a log of every message sent, in Google Sheets or Supabase.</li>
+<li>Work out each cycle's due date and recipient from the start date, frequency and payout positions, and handle swaps and exits without anyone collecting twice or being skipped.</li>
+<li>Let only the collector record payments, with commands like <code>PAID Ngozi 20000</code>, and send each member a receipt.</li>
+<li>Remind unpaid members two days before and on the due date, mark defaulters after the grace period, and flag immediately anyone who defaults after already collecting.</li>
+<li>Tell the collector when a pot is complete and who to pay, and let members ask <code>BALANCE</code> and <code>SCHEDULE</code> without ever seeing anyone else's money.</li>
+</ul>
+
+<h2>How to approach the build</h2>
+<ol>
+<li><strong>Design the data before any workflow.</strong> The rotation, balances and reminders are all calculations over the same tables. If contributions are stored per member per cycle with amount, method and reference, every question the brief asks becomes a lookup.</li>
+<li><strong>Build one WhatsApp intake workflow that routes commands.</strong> A <code>Webhook</code> receives GreenAPI messages; a <code>Code</code> node parses the sender and the command; a <code>Switch</code> node routes <code>PAID</code>, <code>PAYOUT</code>, <code>BALANCE</code> and <code>SCHEDULE</code>. Check the sender's number before anything else: only the collector's number may record money.</li>
+<li><strong>Make payment recording strict.</strong> Reject a reference that has been recorded before. Reject a name that matches two members and ask for the phone number instead. Accumulate partial payments within a cycle and carry overpayments forward. Every rejection should explain itself in one line.</li>
+<li><strong>Run reminders on a schedule, and make them repeatable.</strong> A daily <code>Schedule Trigger</code> works out who owes what today and sends reminders. Log each message with its cycle and type, and check the log before sending, so running the workflow twice in one day sends nothing the second time.</li>
+<li><strong>Make "today" a setting.</strong> The brief requires a controllable current date so you can move through several cycles in one afternoon. This is also how you would test it for a real client.</li>
+</ol>
+
+<h2>The hard parts</h2>
+<h3>The defaulter who has already collected</h3>
+<p>This is the highest-risk event in any ajo, and the brief singles it out. A member who has received the pot has no money left to gain by paying, and the members at the end of the rotation carry the loss. The system must check payout history whenever it marks a defaulter, and send that case to the collector at once as urgent, not in the weekly summary.</p>
+<h3>Swaps and exits</h3>
+<p>A swap must keep the rotation complete: exchange two positions, never edit one. For exits, the brief lets you choose the rule, such as shifting later positions up or ending the group early, but it must be written down and applied the same way every time. Ajo disputes come from rules that change depending on who asks.</p>
+<h3>Privacy inside a group</h3>
+<p>Members know each other. A bot that leaks one trader's arrears to another can do real damage at the market. Every member-facing reply must be built only from that member's own rows, and <code>SCHEDULE</code> shows first names only.</p>
+
+<h2>What our graders look for</h2>
+<ul>
+<li><strong>Data model and test data (25%):</strong> at least two groups with different frequencies, one with eight or more members.</li>
+<li><strong>Workflows, security and commands (30%):</strong> only the collector records money, and bad commands are refused clearly.</li>
+<li><strong>WhatsApp evidence (30%):</strong> receipts, reminders, defaulter alerts and payout messages, shown working.</li>
+<li><strong>Rotation, payouts, defaulters and testing (15%):</strong> three test cycles including a partial payment, an overpayment, a duplicate reference, a swap, a defaulter and a defaulter who already collected.</li>
+</ul>
+<p>The test list is the client's worry list. If your build survives it, the collector can trust it with real money.</p>
+
+<h2>Pricing and pitching this job</h2>
+<p>The brief puts this at $400 to $1,000 fixed. Pitch the outcome, not the tooling: the collector can run more groups without more phone calls, members stop disputing payments because every payment has a receipt, and a risky defaulter is caught in days, not weeks. For a collector who turned down two groups last year, taking those groups on is the return on the fee.</p>
+
+<p>New Arena briefs drop every Monday in the app at <a href="https://app.automatenaija.com/login">app.automatenaija.com</a>, and every Beginner brief is free, so pick one and build it this week.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Can an ajo or esusu really be automated?</h3>
+      <p>The money handling stays human, but the record keeping can be automated completely. Payments are still collected by the collector, who records each one with a short WhatsApp command. The system then keeps balances, works out whose turn it is, sends reminders, issues receipts and flags defaulters, which is the work that currently fills the notebook.</p>
+      <h3>Do members need to install an app?</h3>
+      <p>No. Members use the WhatsApp they already have. They send BALANCE to see what they have paid and when their turn is, or SCHEDULE to see the rotation. The automation answers through a WhatsApp number connected with GreenAPI, so nothing new has to be installed or learned.</p>
+      <h3>Should I use Google Sheets or Supabase for an ajo system?</h3>
+      <p>Either works for a few groups, and the brief asks you to justify your choice. Sheets is easy for the collector to read and correct. Supabase handles more groups, enforces unique payment references and makes duplicate checks reliable. Many builders store data in Supabase and give the collector a read-only sheet view.</p>
+      <h3>How do I stop the same reminder being sent twice?</h3>
+      <p>Log every message with the member, cycle and reminder type, and check that log before sending. If a matching entry exists for today, skip it. That makes the reminder workflow safe to run twice, which matters because schedules sometimes fire again after a restart, and members lose trust quickly in a bot that nags them for money they already paid.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>More guides on building, fixing and shipping automations with n8n, Make and Zapier.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a><a href="../editorial.html">Editorial policy</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
