@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log Generator Fuel Top-Ups and Get Low Diesel Alerts in n8n</title>
+<meta name="description" content="How to log generator fuel top-ups and get a WhatsApp alert when diesel runs low, using an n8n form and Google Sheets. A beginner Arena brief, explained.">
+<link rel="canonical" href="https://automatenaija.com/blog/arena-brief-log-generator-fuel-top-ups-and-alert-when-diesel-runs-low">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/arena-brief-log-generator-fuel-top-ups-and-alert-when-diesel-runs-low">
+<meta property="og:title" content="Log Generator Fuel Top-Ups and Get Low Diesel Alerts in n8n">
+<meta property="og:description" content="How to log generator fuel top-ups and get a WhatsApp alert when diesel runs low, using an n8n form and Google Sheets. A beginner Arena brief, explained.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-12-02T09:52:07.900568+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Log Generator Fuel Top-Ups and Get Low Diesel Alerts in n8n">
+<meta name="twitter:description" content="How to log generator fuel top-ups and get a WhatsApp alert when diesel runs low, using an n8n form and Google Sheets. A beginner Arena brief, explained.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Log Generator Fuel Top-Ups and Get Low Diesel Alerts in n8n","description":"How to log generator fuel top-ups and get a WhatsApp alert when diesel runs low, using an n8n form and Google Sheets. A beginner Arena brief, explained.","datePublished":"2026-12-02T09:52:07.900568+00:00","dateModified":"2026-12-02T09:52:07.900568+00:00","inLanguage":"en-NG","keywords":"log generator fuel top ups n8n","wordCount":1064,"mainEntityOfPage":"https://automatenaija.com/blog/arena-brief-log-generator-fuel-top-ups-and-alert-when-diesel-runs-low","url":"https://automatenaija.com/blog/arena-brief-log-generator-fuel-top-ups-and-alert-when-diesel-runs-low","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can n8n send a WhatsApp alert when diesel is low?","acceptedAnswer":{"@type":"Answer","text":"Yes. After calculating the new fuel balance, an If node checks whether it is at or below your threshold, and an HTTP Request node sends a WhatsApp message through a provider such as GreenAPI. Keep the threshold and the manager's number in a Google Sheet so they can be changed without editing the workflow."}},{"@type":"Question","name":"Do staff need access to the Google Sheet?","acceptedAnswer":{"@type":"Answer","text":"No. The n8n Form Trigger gives them a simple web form they open on their phone. The workflow writes their entry to the sheet, so staff never touch the spreadsheet and cannot accidentally edit past records. Only the manager needs to open the sheet, to read the log or change settings."}},{"@type":"Question","name":"How can the system estimate fuel used, not just fuel added?","acceptedAnswer":{"@type":"Answer","text":"Use the hour meter readings captured with each top-up. Hours run between two top-ups, multiplied by the generator's typical litres per hour, gives an estimate of fuel burned. Subtract it from the balance, and check the estimate against an occasional real tank reading so the figure does not drift over time."}},{"@type":"Question","name":"Is this automation useful beyond hotels?","acceptedAnswer":{"@type":"Answer","text":"Very. Any Nigerian business that runs a generator, such as schools, clinics, factories, estates or filling stations, has the same problems: unverified diesel purchases and running out at the worst moment. The same form, sheet and alert pattern works for all of them with only the settings changed."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Explainer</p>
+    <span class="eyebrow">Explainer</span>
+    <h1>Log Generator Fuel Top-Ups and Get Low Diesel Alerts in n8n</h1>
+    <p class="lede">A beginner Arena brief about a hotel whose generator ran dry on a full weekend, and the simple n8n workflow that would have warned the manager in time.</p>
+    <div class="post-meta">
+      <span>By the <a href="../about.html">Automate Naija team</a></span><span>&middot;</span><span><time datetime="2026-12-02T09:52:07.900568+00:00">2 December 2026</time></span><span>&middot;</span><span>5 min read</span><span>&middot;</span><a href="../editorial.html">How we write guides</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>This beginner Arena brief asks builders to log generator fuel top-ups and alert the manager when diesel runs low, using n8n, a web form, Google Sheets and WhatsApp. Staff record each top-up on their phone, the workflow keeps a running diesel balance, and the manager gets a WhatsApp warning before the tank gets dangerously low.</p>
+
+<h2>The business behind the brief</h2>
+<p>The brief describes Grand Royal Suites, an Arena scenario: a 35-room hotel on Bank Road in Owerri that runs a 250 kVA diesel generator up to 14 hours a day because of grid outages. It burns about 350 litres a day, at more than ₦4.2 million a month. For many Nigerian businesses, diesel is not a utility bill. It is the biggest operating cost they have.</p>
+<p>Today the maintenance technician logs purchases on loose paper receipts, writes hour meter readings in a book, and estimates the tank level each evening with a calibrated stick. The brief lists the results: about ₦180,000 a month in diesel purchases nobody can verify, and a generator that ran completely dry during a busy weekend, damaging air conditioners and spoiling ₦350,000 of food in the cold room, followed by emergency diesel bought at night at inflated prices.</p>
+
+<h2>What the automation has to do</h2>
+<p>The beginner version is deliberately small, one workflow, but it covers the two problems that matter most:</p>
+<ul>
+<li><strong>A record of every top-up</strong>: who added how many litres, at what price, at what meter reading, with the total cost calculated.</li>
+<li><strong>A warning in time</strong>: a WhatsApp message to the manager whenever the calculated stock is at or below the safe threshold of 400 litres.</li>
+</ul>
+
+<h2>How to approach the build</h2>
+<ol>
+<li><strong>Start with an n8n form.</strong> The <code>n8n Form Trigger</code> node gives staff a web form they can open on any phone, with fields for staff name, litres added, price per litre and current meter hours. No spreadsheet access, no app to install. Make every field required, and the numeric ones number fields.</li>
+<li><strong>Keep settings in the sheet, not in the workflow.</strong> A <code>GeneratorSettings</code> tab holds the current fuel stock, the minimum threshold and the manager's WhatsApp number. Read it with a <code>Google Sheets</code> node at the start of each run. When the manager wants a different threshold, they change a cell, not your workflow.</li>
+<li><strong>Do the arithmetic in one Code node.</strong> Convert form values to numbers, compute the total cost (litres times price), the new stock (previous stock plus litres added), and whether the new stock is at or below the threshold. Output everything later nodes need, with clear names.</li>
+<li><strong>Write the log, then update the stock.</strong> Append a row to <code>DieselLog</code>, then update the current stock value in <code>GeneratorSettings</code>. The log is the history; the settings row is the latest state.</li>
+<li><strong>Alert only when it matters.</strong> An <code>If</code> node checks the low-fuel flag, and an <code>HTTP Request</code> node sends the WhatsApp message through GreenAPI. Keep the GreenAPI token in an n8n credential, never typed into a URL on the canvas.</li>
+</ol>
+
+<h2>The hard parts, even at beginner level</h2>
+<h3>Numbers arrive as text</h3>
+<p>Form and sheet values often come through as strings. Add "500" and "200" as text and you get "500200" litres. Convert explicitly with <code>Number()</code> before any arithmetic, and the brief's calculation criterion takes care of itself.</p>
+<h3>A top-up form only ever adds fuel</h3>
+<p>Think about this one before a client does. Every form submission increases the stock, but the generator burns fuel all day. As specified, the balance only ever goes up between top-ups, so on its own it cannot see the tank running down. A good builder points this out and suggests the next step: estimate consumption from the hour meter readings between top-ups, or add a short daily reading of the tank level. Raising that in your notes shows you understand the business, not just the nodes.</p>
+<h3>Credentials on screenshots</h3>
+<p>The rubric includes credential safety. Beginners often paste API tokens straight into an HTTP Request URL, and then into a screenshot. Use credentials or variables, and check your screenshots before you submit.</p>
+
+<h2>What our graders look for</h2>
+<ul>
+<li><strong>Canvas and node wiring (25%):</strong> named nodes in a clear order.</li>
+<li><strong>Form trigger configuration (15%):</strong> the right fields, required and typed.</li>
+<li><strong>Calculation logic (25%):</strong> correct totals and balances, with numbers handled as numbers.</li>
+<li><strong>Google Sheets logging and settings update (20%).</strong></li>
+<li><strong>Alerting and credential safety (15%):</strong> the alert fires at the threshold, and no secret is exposed.</li>
+</ul>
+
+<h2>Pricing and pitching this job</h2>
+<p>The brief values this at $60 to $150 fixed. That is a small job, but an easy one to sell, because the client has a story you can point to: one dry tank on a busy weekend cost more than the whole build. Pitch it as insurance, and offer the consumption estimate as a paid next step.</p>
+
+<p>New Arena briefs drop every Monday in the app at <a href="https://app.automatenaija.com/login">app.automatenaija.com</a>, and every Beginner brief is free, so pick one and build it this week.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Can n8n send a WhatsApp alert when diesel is low?</h3>
+      <p>Yes. After calculating the new fuel balance, an If node checks whether it is at or below your threshold, and an HTTP Request node sends a WhatsApp message through a provider such as GreenAPI. Keep the threshold and the manager's number in a Google Sheet so they can be changed without editing the workflow.</p>
+      <h3>Do staff need access to the Google Sheet?</h3>
+      <p>No. The n8n Form Trigger gives them a simple web form they open on their phone. The workflow writes their entry to the sheet, so staff never touch the spreadsheet and cannot accidentally edit past records. Only the manager needs to open the sheet, to read the log or change settings.</p>
+      <h3>How can the system estimate fuel used, not just fuel added?</h3>
+      <p>Use the hour meter readings captured with each top-up. Hours run between two top-ups, multiplied by the generator's typical litres per hour, gives an estimate of fuel burned. Subtract it from the balance, and check the estimate against an occasional real tank reading so the figure does not drift over time.</p>
+      <h3>Is this automation useful beyond hotels?</h3>
+      <p>Very. Any Nigerian business that runs a generator, such as schools, clinics, factories, estates or filling stations, has the same problems: unverified diesel purchases and running out at the worst moment. The same form, sheet and alert pattern works for all of them with only the settings changed.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>More guides on building, fixing and shipping automations with n8n, Make and Zapier.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a><a href="../editorial.html">Editorial policy</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
