@@ -10,6 +10,7 @@ about.html                 about us
 careers.html               careers + open application
 partners.html              partner with us
 contact.html               contact
+editorial.html             editorial policy: how blog posts are written, reviewed and corrected
 privacy.html  terms.html   legal
 blog/index.html            blog index
 blog/*.html                posts
@@ -124,28 +125,43 @@ June needs a signed-in member.
 Copy an existing file in `blog/`, change the content, then add a card for it at
 the top of the list in `blog/index.html`, just below the `NEW POSTS` marker.
 
-## Daily posts
+## Drafted posts (reviewed before publishing)
 
-One post a day is written automatically. The "Automate Naija — Daily Blog Post"
-n8n workflow reads the last 24 hours of AI and automation questions (forums,
-Stack Overflow, Reddit, Hacker News, Google Trends, Google autocomplete), picks
-the most-asked problem no earlier post covers, writes a 1,000+ word post and
-saves it to the Supabase table `blog_posts`.
+The "Automate Naija — Daily Blog Post" n8n workflow still writes one draft a
+day to the Supabase table `blog_posts`, picked from the last 24 hours of AI and
+automation questions (forums, Stack Overflow, Reddit, Hacker News, Google
+Trends, Google autocomplete).
 
-`.github/workflows/publish-blog.yml` then runs `.github/blog/publish.mjs` every
-morning. For each new post it renders `blog/<slug>.html` from
-`.github/blog/post-template.html`, adds a card under the `NEW POSTS` marker in
-`blog/index.html`, rebuilds `sitemap.xml`, and commits. Cloudflare Pages deploys
-the commit. Run it by hand from the Actions tab ("Publish blog posts", Run
-workflow).
+Drafts are **not** published automatically. A daily stream of near-identical
+AI troubleshooting posts reads to Google as scaled content and puts AdSense
+approval at risk (see `editorial.html`, which the blog links from every post).
+To publish a draft:
+
+1. Read it, check it against the tool's docs and fix what is wrong or padded.
+2. Run its steps on a current version of the tool. Add what only we can add:
+   screenshots, a workflow export, the versions it was tested on. Say plainly
+   when a fix is suggested rather than tested.
+3. Only for posts about building automations (n8n, Make, Zapier and the tools
+   they connect to). Leave consumer ChatGPT and model-vendor account issues
+   unpublished.
+4. Run "Publish blog posts" from the Actions tab with the draft's slug (several
+   can be given, separated by spaces). `.github/blog/publish.mjs` renders
+   `blog/<slug>.html` from `.github/blog/post-template.html`, adds a card under
+   the `NEW POSTS` marker in `blog/index.html`, rebuilds `sitemap.xml` and
+   commits. Cloudflare Pages deploys the commit.
 
 - An existing page is never overwritten, so editing a published post by hand is
-  safe.
-- To change how every new post looks, edit `post-template.html`. Pages already
-  published keep their HTML.
-- To take a post down, set its row's `origin` to `manual` in `blog_posts` (the
-  action only publishes `auto` rows, and the topic stays recorded so it is never
-  written again), then delete its file and its card.
+  safe: do your review edits on the page after publishing, or on the row before.
+- `sitemap.xml` leaves out every page with a robots `noindex` tag.
+- To take a post out of search but keep its URL working, add
+  `<meta name="robots" content="noindex, follow">` above its canonical link,
+  remove its card from `blog/index.html` and run the action (any slug, or none)
+  to rebuild the sitemap. Nineteen off-topic posts were taken out this way on
+  2 December 2026.
+- To take a post down entirely, set its row's `origin` to `manual` in
+  `blog_posts`, then delete its file and its card.
+- When you correct a published post, add a dated correction line above its FAQ
+  and update `dateModified`, as the editorial policy promises.
 
 ## Branding
 

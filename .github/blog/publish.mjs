@@ -2,13 +2,18 @@
 // Post" n8n workflow.
 //
 // The workflow stores each post in the Supabase table blog_posts. This script,
-// run by .github/workflows/publish-blog.yml, reads every generated post and,
-// for any that does not have a page yet:
+// run by hand from .github/workflows/publish-blog.yml, publishes only the
+// posts named in the SLUGS environment variable (space or comma separated).
+// Nothing goes live without a person choosing it: the model's drafts sit in
+// Supabase until someone has checked them, tested the steps and named them
+// here. For each named post that does not have a page yet it:
 //
 //   1. renders blog/<slug>.html from .github/blog/post-template.html,
 //   2. adds a card for it at the top of blog/index.html,
 //
-// then rebuilds sitemap.xml from the pages on disk. A post whose page already
+// then rebuilds sitemap.xml from the pages on disk, leaving out any page that
+// carries a robots noindex tag (classic.html, and blog posts taken out of
+// search). A post whose page already
 // exists is skipped, so running it twice is harmless and a page someone edits
 // by hand is never overwritten.
 //
@@ -163,7 +168,10 @@ function sitemap(posts) {
       ? SITE + '/'
       : SITE + '/' + file.replace(/\/index\.html$/, '').replace(/\.html$/, '');
 
+  const indexable = (file) => !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(readFileSync(file, 'utf8'));
+
   const urls = pages
+    .filter(indexable)
     .sort()
     .map((file) => {
       const lastmod = dated.get(file);
@@ -187,10 +195,16 @@ let index = readFileSync('blog/index.html', 'utf8');
 const MARKER = '<!-- NEW POSTS: the Publish blog posts action adds each new card directly below this line. -->';
 if (!index.includes(MARKER)) throw new Error('blog/index.html has lost its NEW POSTS marker');
 
+const wanted = new Set((process.env.SLUGS || '').split(/[\s,]+/).filter(Boolean));
 const posts = await fetchPosts();
 const published = [];
 
-for (const post of posts) {
+if (!wanted.size) console.log('No SLUGS given: publishing nothing, only rebuilding the sitemap.');
+for (const slug of wanted) {
+  if (!posts.some((p) => p.slug === slug)) console.warn(`No generated post has the slug ${slug}`);
+}
+
+for (const post of posts.filter((p) => wanted.has(p.slug))) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug)) {
     console.warn(`Skipping a post with an unsafe slug: ${post.slug}`);
     continue;
