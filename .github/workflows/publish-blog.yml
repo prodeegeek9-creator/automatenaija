@@ -1,20 +1,22 @@
 name: Publish blog posts
 
 # The "Automate Naija — Daily Blog Post" n8n workflow writes a draft to the
-# Supabase table blog_posts. Drafts are NOT published automatically any more:
-# a daily stream of near-identical AI troubleshooting posts reads as scaled
-# content to Google and puts AdSense approval at risk. Someone reviews a
-# draft, tests its steps, adds what only we can add (screenshots, a workflow
-# export, the versions it was tested on), then runs this action by hand with
-# the draft's slug. Cloudflare Pages deploys the commit. An existing page is
-# never rewritten.
+# Supabase table blog_posts. Drafts are NOT published automatically: a daily
+# stream of near-identical AI posts reads as scaled content to Google and puts
+# AdSense approval at risk. The console owner reviews each draft at
+# app.automatenaija.com/admin/blog; approving it starts this action (through
+# the app's functions/api/admin/blog.js), which renders every approved draft
+# without a page. Cloudflare Pages deploys the commit. An existing page is
+# never rewritten. It can also be run by hand, with or without slugs; either
+# way only approved posts can be published.
 
 on:
   workflow_dispatch:
     inputs:
       slugs:
-        description: 'Slugs of the reviewed drafts to publish, separated by spaces'
-        required: true
+        description: 'Optional: slugs of approved posts to publish, separated by spaces. Empty publishes every approved post.'
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -51,5 +53,5 @@ jobs:
           git config user.name "Automate Naija Blog"
           git config user.email "hello@automatenaija.com"
           git add blog sitemap.xml
-          git commit -m "Publish blog post: $SLUGS"
+          git commit -m "Publish blog post: ${SLUGS:-approved posts}"
           git push

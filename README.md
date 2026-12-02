@@ -135,20 +135,24 @@ Trends, Google autocomplete).
 Drafts are **not** published automatically. A daily stream of near-identical
 AI troubleshooting posts reads to Google as scaled content and puts AdSense
 approval at risk (see `editorial.html`, which the blog links from every post).
-To publish a draft:
 
-1. Read it, check it against the tool's docs and fix what is wrong or padded.
-2. Run its steps on a current version of the tool. Add what only we can add:
-   screenshots, a workflow export, the versions it was tested on. Say plainly
-   when a fix is suggested rather than tested.
-3. Only for posts about building automations (n8n, Make, Zapier and the tools
-   they connect to). Leave consumer ChatGPT and model-vendor account issues
-   unpublished.
-4. Run "Publish blog posts" from the Actions tab with the draft's slug (several
-   can be given, separated by spaces). `.github/blog/publish.mjs` renders
-   `blog/<slug>.html` from `.github/blog/post-template.html`, adds a card under
-   the `NEW POSTS` marker in `blog/index.html`, rebuilds `sitemap.xml` and
-   commits. Cloudflare Pages deploys the commit.
+Drafts are reviewed in the app's admin console, at
+`app.automatenaija.com/admin/blog` (owner only):
+
+1. Read the draft in the preview, check it against the tool's docs and run its
+   steps. To change wording, edit the row in Supabase before approving.
+2. Approve it. The app (`functions/api/admin/blog.js` in the app repo) starts
+   "Publish blog posts" here, which renders every approved post without a page
+   into `blog/<slug>.html`, adds its card under the `NEW POSTS` marker in
+   `blog/index.html`, rebuilds `sitemap.xml` and commits. Cloudflare Pages
+   deploys the commit, and the console shows the post as Live.
+3. Only posts about building automations (n8n, Make, Zapier and the tools they
+   connect to). Reject consumer ChatGPT and model-vendor account topics.
+
+Row-level security lets this repo's public key read only approved and published
+posts, so a draft cannot be published by running the action by hand either.
+The action can still be run by hand from the Actions tab, with or without
+slugs, to retry.
 
 - An existing page is never overwritten, so editing a published post by hand is
   safe: do your review edits on the page after publishing, or on the row before.
@@ -160,6 +164,8 @@ To publish a draft:
   2 December 2026.
 - To take a post down entirely, set its row's `origin` to `manual` in
   `blog_posts`, then delete its file and its card.
+- The Monday and Thursday drafts explain a closed Arena brief; the other days
+  are search-driven fixes.
 - When you correct a published post, add a dated correction line above its FAQ
   and update `dateModified`, as the editorial policy promises.
 

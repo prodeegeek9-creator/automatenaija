@@ -2,11 +2,13 @@
 // Post" n8n workflow.
 //
 // The workflow stores each post in the Supabase table blog_posts. This script,
-// run by hand from .github/workflows/publish-blog.yml, publishes only the
-// posts named in the SLUGS environment variable (space or comma separated).
-// Nothing goes live without a person choosing it: the model's drafts sit in
-// Supabase until someone has checked them, tested the steps and named them
-// here. For each named post that does not have a page yet it:
+// run from .github/workflows/publish-blog.yml, publishes posts the console
+// owner has approved at app.automatenaija.com/admin/blog (status 'approved').
+// Nothing goes live without a person choosing it: the public key this script
+// uses cannot even read a draft until it is approved. With no SLUGS it
+// publishes every approved post without a page; with SLUGS (space or comma
+// separated) only those. Approving in the console starts this action. For
+// each post it publishes that does not have a page yet it:
 //
 //   1. renders blog/<slug>.html from .github/blog/post-template.html,
 //   2. adds a card for it at the top of blog/index.html,
@@ -22,7 +24,8 @@
 // dropped, and links may only point at http(s) addresses or this site.
 //
 // No secrets: the publishable key below is the same public key the app ships
-// to every browser, and row-level security only lets it read generated posts.
+// to every browser, and row-level security only lets it read approved and
+// published generated posts.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 
@@ -183,7 +186,7 @@ function sitemap(posts) {
 
 async function fetchPosts() {
   const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/blog_posts?select=*&origin=eq.auto&order=created_at.asc`,
+    `${SUPABASE_URL}/rest/v1/blog_posts?select=*&origin=eq.auto&status=in.(approved,published)&order=created_at.asc`,
     { headers: { apikey: PUBLISHABLE_KEY, Accept: 'application/json' } }
   );
   if (!res.ok) throw new Error(`Supabase answered ${res.status}: ${await res.text()}`);
@@ -195,13 +198,15 @@ let index = readFileSync('blog/index.html', 'utf8');
 const MARKER = '<!-- NEW POSTS: the Publish blog posts action adds each new card directly below this line. -->';
 if (!index.includes(MARKER)) throw new Error('blog/index.html has lost its NEW POSTS marker');
 
-const wanted = new Set((process.env.SLUGS || '').split(/[\s,]+/).filter(Boolean));
 const posts = await fetchPosts();
+const named = (process.env.SLUGS || '').split(/[\s,]+/).filter(Boolean);
+// Named slugs must still be approved: drafts are not readable here at all.
+const wanted = new Set(named.length ? named : posts.filter((p) => p.status === 'approved').map((p) => p.slug));
 const published = [];
 
-if (!wanted.size) console.log('No SLUGS given: publishing nothing, only rebuilding the sitemap.');
-for (const slug of wanted) {
-  if (!posts.some((p) => p.slug === slug)) console.warn(`No generated post has the slug ${slug}`);
+if (!named.length) console.log(`No SLUGS given: publishing every approved post (${wanted.size}).`);
+for (const slug of named) {
+  if (!posts.some((p) => p.slug === slug)) console.warn(`No approved post has the slug ${slug}: approve it at app.automatenaija.com/admin/blog first`);
 }
 
 for (const post of posts.filter((p) => wanted.has(p.slug))) {
