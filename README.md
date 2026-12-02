@@ -169,6 +169,17 @@ slugs, to retry.
 - When you correct a published post, add a dated correction line above its FAQ
   and update `dateModified`, as the editorial policy promises.
 
+## Comments on posts
+
+Every post ends with a comments section (`assets/comments.js`, styles at the end
+of `assets/site.css`). Comments are replies in a community thread in the app,
+one per post, created the first time a member clicks "Add a comment"
+(`app.automatenaija.com/blog-discussion/<slug>`). Members comment signed in and
+under the community's moderation; the post page shows them read-only from
+`app.automatenaija.com/api/blog-comments`. New posts get the section from
+`post-template.html`; to add it to a hand-written post, copy the
+`<section id="comments">` block and the `comments.js` script tag from any post.
+
 ## Branding
 
 The mark, the favicons, the app icons and the share image all live in

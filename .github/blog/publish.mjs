@@ -133,6 +133,7 @@ function render(template, post) {
 
   const values = {
     TITLE: esc(post.title),
+    SLUG: esc(post.slug),
     DESCRIPTION: esc(post.meta_description),
     CANONICAL: url,
     ISODATE: esc(post.created_at),
