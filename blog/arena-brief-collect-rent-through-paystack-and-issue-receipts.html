@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collect Rent Through Paystack and Issue Receipts with n8n</title>
+<meta name="description" content="How to collect rent through Paystack and issue receipts automatically in n8n: webhook checks, deduplication, ledgers and WhatsApp receipts. An Arena brief.">
+<link rel="canonical" href="https://automatenaija.com/blog/arena-brief-collect-rent-through-paystack-and-issue-receipts">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/arena-brief-collect-rent-through-paystack-and-issue-receipts">
+<meta property="og:title" content="Collect Rent Through Paystack and Issue Receipts with n8n">
+<meta property="og:description" content="How to collect rent through Paystack and issue receipts automatically in n8n: webhook checks, deduplication, ledgers and WhatsApp receipts. An Arena brief.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-12-02T09:49:43.935939+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collect Rent Through Paystack and Issue Receipts with n8n">
+<meta name="twitter:description" content="How to collect rent through Paystack and issue receipts automatically in n8n: webhook checks, deduplication, ledgers and WhatsApp receipts. An Arena brief.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Collect Rent Through Paystack and Issue Receipts with n8n","description":"How to collect rent through Paystack and issue receipts automatically in n8n: webhook checks, deduplication, ledgers and WhatsApp receipts. An Arena brief.","datePublished":"2026-12-02T09:49:43.935939+00:00","dateModified":"2026-12-02T09:49:43.935939+00:00","inLanguage":"en-NG","keywords":"collect rent through paystack issue n8n","wordCount":1257,"mainEntityOfPage":"https://automatenaija.com/blog/arena-brief-collect-rent-through-paystack-and-issue-receipts","url":"https://automatenaija.com/blog/arena-brief-collect-rent-through-paystack-and-issue-receipts","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I stop duplicate Paystack webhooks in n8n?","acceptedAnswer":{"@type":"Answer","text":"Respond to the webhook immediately so Paystack stops retrying, then build a hash or use the transaction reference as a unique key. Check Supabase for that key before recording anything, and add a unique constraint so two runs at the same moment cannot both insert. Log every duplicate you skip so you can prove nothing was lost."}},{"@type":"Question","name":"Do I need to verify the Paystack webhook signature?","acceptedAnswer":{"@type":"Answer","text":"Yes, for any real client. Paystack signs each webhook with an HMAC SHA512 of the raw request body using your secret key and sends it in the x-paystack-signature header. Recompute it in a Code node and reject requests that do not match, otherwise anyone who finds your webhook URL could record fake rent payments."}},{"@type":"Question","name":"Why keep both Supabase and Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Supabase is the source of truth: it enforces unique references and keeps a proper audit trail. The Google Sheet is for the office staff, who already live in spreadsheets and need to see payments without logging into a database. Write to Supabase first so the sheet can always be rebuilt from it if the two ever disagree."}},{"@type":"Question","name":"What should happen when a payment has an unknown unit code?","acceptedAnswer":{"@type":"Answer","text":"Do not record it against nothing. Throw a clear error so the Error Trigger workflow logs it to a payment exceptions table and alerts staff. A person then finds the right unit, often a typo in the payment link metadata, and replays the payment. The tenant still gets a receipt, just after a human check."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Explainer</p>
+    <span class="eyebrow">Explainer</span>
+    <h1>Collect Rent Through Paystack and Issue Receipts with n8n</h1>
+    <p class="lede">An Arena brief about a property manager drowning in Paystack emails, and how to design an n8n system that issues every receipt once, in minutes.</p>
+    <div class="post-meta">
+      <span>By the <a href="../about.html">Automate Naija team</a></span><span>&middot;</span><span><time datetime="2026-12-02T09:49:43.935939+00:00">2 December 2026</time></span><span>&middot;</span><span>6 min read</span><span>&middot;</span><a href="../editorial.html">How we write guides</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>This Arena brief asks builders to collect rent through Paystack and issue receipts automatically with n8n for a property management agency in Abuja. Every payment should be recorded once, matched to the right unit, written to the ledger and receipted by email and WhatsApp within minutes, instead of the ten days it takes by hand today.</p>
+
+<h2>The business behind the brief</h2>
+<p>The brief describes ShelterCraft Property Managers, a scenario we wrote for the Arena, which manages 120 residential and commercial units across Wuse 2, Maitama and Gwarinpa. Annual rent runs from ₦1,500,000 to ₦6,500,000 a unit, with service charges of ₦50,000 to ₦150,000 a month, all paid through Paystack payment links and card charges.</p>
+<p>The money arrives fine. The paperwork does not. Paystack notification emails land in a shared inbox, two estate officers match references against Excel by hand, type receipts in Word and email them as PDFs. The brief lists what goes wrong: Paystack retries and tenant re-submissions create duplicate receipts and double counting, receipts take up to 10 days in renewal season, and more than 35 staff hours a month go on data entry. That is the real cost: tenants who paid millions of naira and cannot get proof of it.</p>
+
+<h2>What the automation has to do</h2>
+<p>Stripped to its job, the system must turn one Paystack event into exactly one ledger entry and one receipt, every time, even when Paystack sends the same event three times. Around that core sit the things a property manager actually needs:</p>
+<ul>
+<li>Confirm the payment belongs to a real unit and tenant before recording anything.</li>
+<li>Keep two ledgers in step: Supabase as the source of truth and a Google Sheet the office can read.</li>
+<li>Send a receipt by Gmail and a short confirmation by WhatsApp through GreenAPI.</li>
+<li>Catch every failure somewhere a human will see it, instead of losing it in an execution log.</li>
+</ul>
+
+<h2>How to approach the build</h2>
+<ol>
+<li><strong>Answer Paystack immediately.</strong> Set the <code>Webhook</code> node's <code>Respond</code> option to <code>Immediately</code>. Paystack keeps retrying a webhook that does not get a quick 2xx response, and each retry is a chance to double count. Acknowledge first, work second.</li>
+<li><strong>Verify the request is really from Paystack.</strong> Paystack signs each webhook with an HMAC SHA512 of the raw body, sent in the <code>x-paystack-signature</code> header. Turn on the Webhook node's raw body option and check the signature in a <code>Code</code> node before trusting a single field. The brief does not grade this step, but a client handing you their rent flow will expect it.</li>
+<li><strong>Canonicalise, then hash.</strong> Pull out the event, reference, unit code, email and amount, trim and uppercase the text, convert kobo to naira with two decimal places, join them in a fixed order and hash the result with SHA256. The same payment always produces the same hash, however Paystack formats the retry.</li>
+<li><strong>Check for the hash before doing anything else.</strong> Look it up in the <code>rent_payments</code> table. If it exists, log the duplicate to <code>audit_logs</code> and stop. Back this with a unique constraint on the transaction reference in Supabase, so two executions racing each other cannot both insert.</li>
+<li><strong>Verify the unit and tenant.</strong> Fetch the property by unit code. If it does not exist, throw a clear error rather than writing a payment against nothing. Thrown errors are what the error workflow is for.</li>
+<li><strong>Write the ledgers, then receipt.</strong> Insert into Supabase first, append to the <code>RentLedger</code> sheet second, and only then send the email and WhatsApp message. If sending fails, the money is still recorded, and a retry can resend the receipt without recording the payment twice.</li>
+<li><strong>Route failures to an Error Trigger workflow.</strong> Build a second workflow that starts with the <code>Error Trigger</code> node, select it under the main workflow's settings as its error workflow, and have it write to <code>payment_exceptions</code> and alert the office.</li>
+</ol>
+
+<h2>The hard parts</h2>
+<h3>Deciding what makes two payments the same</h3>
+<p>Hashing is easy. Choosing what goes into the hash is the real decision. Include too little and two genuine part-payments from one tenant look like a duplicate; include a timestamp and every retry looks new. The brief's choice, event, reference, unit, email and amount, works because the Paystack reference is unique per transaction. Write down why you chose your fields: graders and clients both ask.</p>
+<h3>Receipt numbers</h3>
+<p>Receipts need numbers that never repeat and never skip without explanation. Counting existing rows breaks the moment two payments arrive together. Generate the number from a database sequence or the inserted row's ID, so Supabase guarantees uniqueness rather than your workflow.</p>
+<h3>Money in kobo</h3>
+<p>Paystack sends amounts in kobo. A receipt for ₦150,000,000 instead of ₦1,500,000 is the kind of mistake that ends a client relationship. Convert once, in one place, and use the converted value everywhere after.</p>
+
+<h2>What our graders look for</h2>
+<p>The rubric splits the brief into four equal parts, and each maps to something a client would test:</p>
+<ul>
+<li><strong>Webhook ingestion, SHA256 deduplication and flow control (25%).</strong> Send the same payload twice and only one payment appears. This is the whole reason the client is paying.</li>
+<li><strong>Tenant verification and dual ledger sync (25%).</strong> Supabase and the sheet agree, and an unknown unit is rejected instead of recorded.</li>
+<li><strong>Receipting by Gmail and WhatsApp (25%).</strong> The tenant gets proof quickly, in the channel they actually read.</li>
+<li><strong>Error handling and documentation (25%).</strong> Failures land in a table someone checks, and the notes explain how to operate the system.</li>
+</ul>
+
+<h2>Pricing and pitching this job</h2>
+<p>The brief puts this at USD 1,200 to 2,500 for setup plus a USD 400 to 800 monthly retainer. The retainer is justified: Paystack payloads change, credentials expire and the agency will want new reports. Pitch it in the client's terms. Do not sell "SHA256 deduplication". Sell "every tenant gets a correct receipt within minutes, and no payment is ever counted twice", then show the duplicate test running live.</p>
+
+<p>New Arena briefs drop every Monday in the app at <a href="https://app.automatenaija.com/login">app.automatenaija.com</a>, and every Beginner brief is free, so pick one and build it this week.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How do I stop duplicate Paystack webhooks in n8n?</h3>
+      <p>Respond to the webhook immediately so Paystack stops retrying, then build a hash or use the transaction reference as a unique key. Check Supabase for that key before recording anything, and add a unique constraint so two runs at the same moment cannot both insert. Log every duplicate you skip so you can prove nothing was lost.</p>
+      <h3>Do I need to verify the Paystack webhook signature?</h3>
+      <p>Yes, for any real client. Paystack signs each webhook with an HMAC SHA512 of the raw request body using your secret key and sends it in the x-paystack-signature header. Recompute it in a Code node and reject requests that do not match, otherwise anyone who finds your webhook URL could record fake rent payments.</p>
+      <h3>Why keep both Supabase and Google Sheets?</h3>
+      <p>Supabase is the source of truth: it enforces unique references and keeps a proper audit trail. The Google Sheet is for the office staff, who already live in spreadsheets and need to see payments without logging into a database. Write to Supabase first so the sheet can always be rebuilt from it if the two ever disagree.</p>
+      <h3>What should happen when a payment has an unknown unit code?</h3>
+      <p>Do not record it against nothing. Throw a clear error so the Error Trigger workflow logs it to a payment exceptions table and alerts staff. A person then finds the right unit, often a typo in the payment link metadata, and replays the payment. The tenant still gets a receipt, just after a human check.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>More guides on building, fixing and shipping automations with n8n, Make and Zapier.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a><a href="../editorial.html">Editorial policy</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

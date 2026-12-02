@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reconcile POS Terminal Settlements Against Sales in n8n</title>
+<meta name="description" content="How to reconcile POS terminal settlements against shop sales nightly in n8n: matching, partial settlements, retries and WhatsApp alerts, from an Arena brief.">
+<link rel="canonical" href="https://automatenaija.com/blog/arena-brief-reconcile-pos-terminal-settlements-against-shop-sales">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/arena-brief-reconcile-pos-terminal-settlements-against-shop-sales">
+<meta property="og:title" content="Reconcile POS Terminal Settlements Against Sales in n8n">
+<meta property="og:description" content="How to reconcile POS terminal settlements against shop sales nightly in n8n: matching, partial settlements, retries and WhatsApp alerts, from an Arena brief.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-12-02T09:49:43.935939+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reconcile POS Terminal Settlements Against Sales in n8n">
+<meta name="twitter:description" content="How to reconcile POS terminal settlements against shop sales nightly in n8n: matching, partial settlements, retries and WhatsApp alerts, from an Arena brief.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Reconcile POS Terminal Settlements Against Sales in n8n","description":"How to reconcile POS terminal settlements against shop sales nightly in n8n: matching, partial settlements, retries and WhatsApp alerts, from an Arena brief.","datePublished":"2026-12-02T09:49:43.935939+00:00","dateModified":"2026-12-02T09:49:43.935939+00:00","inLanguage":"en-NG","keywords":"reconcile pos terminal settlements against n8n","wordCount":1161,"mainEntityOfPage":"https://automatenaija.com/blog/arena-brief-reconcile-pos-terminal-settlements-against-shop-sales","url":"https://automatenaija.com/blog/arena-brief-reconcile-pos-terminal-settlements-against-shop-sales","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is POS settlement reconciliation?","acceptedAnswer":{"@type":"Answer","text":"It is checking that the money your bank actually settled for card payments matches the sales your till recorded. Each terminal settles in batches, and some transactions fail, settle twice or settle for less. Reconciliation matches settlements to sales by transaction ID and amount, so every gap is found while it can still be disputed with the acquirer."}},{"@type":"Question","name":"Why run the reconciliation at night?","acceptedAnswer":{"@type":"Answer","text":"Banks and acquirers settle card payments in windows, usually after the trading day ends. Running at about 2am Lagos time means the day's settlements are available, the store is closed, and the finance team finds a finished exception report waiting for them in the morning instead of starting the job themselves."}},{"@type":"Question","name":"How do I retry a failed API call in n8n?","acceptedAnswer":{"@type":"Answer","text":"For simple cases, turn on Retry On Fail in the node settings. For anything that must survive between runs, record the failure and a retry count in your database, and let an error workflow or a scheduled retry pass wait longer each time before trying again. After a set number of attempts, stop and alert a person instead of retrying forever."}},{"@type":"Question","name":"Can this work with Google Sheets instead of Supabase?","acceptedAnswer":{"@type":"Answer","text":"For a small shop, yes, but at 1,200 transactions a day Sheets becomes slow and has no unique constraints to stop duplicate inserts. A database such as Supabase enforces uniqueness for you, which is what makes nightly re-runs safe. Many builds keep Sheets only for the exception list that finance reviews."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Explainer</p>
+    <span class="eyebrow">Explainer</span>
+    <h1>Reconcile POS Terminal Settlements Against Sales in n8n</h1>
+    <p class="lede">An Arena brief about a supermarket that cannot explain where hundreds of thousands of naira in card sales went each month, and the nightly n8n reconciler that fixes it.</p>
+    <div class="post-meta">
+      <span>By the <a href="../about.html">Automate Naija team</a></span><span>&middot;</span><span><time datetime="2026-12-02T09:49:43.935939+00:00">2 December 2026</time></span><span>&middot;</span><span>6 min read</span><span>&middot;</span><a href="../editorial.html">How we write guides</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>This Arena brief asks builders to reconcile POS terminal settlements against shop sales nightly with n8n for a busy Abuja supermarket. Every card sale should be matched to what the bank actually settled, every gap flagged by morning, and the finance lead should only ever look at exceptions instead of spending two hours a night on spreadsheets.</p>
+
+<h2>The business behind the brief</h2>
+<p>The brief's business, Capital Mart Abuja, is an Arena scenario: a supermarket in Wuse II with six POS terminals across two tills and two entrances, processing about 1,200 card transactions a day and roughly ₦45 million in card sales a month. Settlements arrive through acquirer callbacks and daily CSV pulls from the POS provider.</p>
+<p>The finance lead spends 90 to 120 minutes every night comparing settlement files with the sales ledger. Even so, the store cannot quickly explain ₦300,000 to ₦900,000 a month lost to failed settlements, duplicate captures and partial settlements. Late discovery hurts twice: the money is harder to recover, and supplier payments slip because cash flow is wrong.</p>
+
+<h2>What the automation has to do</h2>
+<p>Reconciliation sounds like one job but is really four, and the brief's rubric grades them separately:</p>
+<ul>
+<li><strong>Fetch</strong> each terminal's settlements every night, surviving an API that fails.</li>
+<li><strong>Store</strong> the raw payloads once, even if the same file is pulled twice.</li>
+<li><strong>Match</strong> settlement items to sales and give every sale a status: matched, missing settlement, partial amount, or an extra settlement nobody sold.</li>
+<li><strong>Report</strong> exceptions to a sheet and a WhatsApp summary, with an audit trail of the run.</li>
+</ul>
+
+<h2>How to approach the build</h2>
+<ol>
+<li><strong>Run after the banks are done.</strong> A <code>Schedule Trigger</code> at 02:15 Lagos time gives settlement windows time to close. Create a run ID at the start and attach it to every record the run writes, so one night's work can be traced end to end.</li>
+<li><strong>Loop over terminals one at a time.</strong> Keep the six terminals in a list and process them with the <code>Loop Over Items</code> node. One at a time is slower, but it avoids rate limits and means one broken terminal does not take the others down with it.</li>
+<li><strong>Branch on fetch success.</strong> After each <code>HTTP Request</code>, check the status and the shape of the response. A 200 with no items array is still a failure. Success continues; failure records the error and the retry count on the raw row.</li>
+<li><strong>Hash the settlement payload.</strong> Compute a SHA256 of the terminal ID plus the batch ID, or the serialised payload, and upsert it into <code>pos_settlements_raw</code>. Tomorrow's run will skip a file it has already stored.</li>
+<li><strong>Normalise items, then match.</strong> Split each payload into settlement items, then match them to sales by transaction ID and amount. Matching by ID with an amount check is what separates "partial" from "matched".</li>
+<li><strong>Retry through an error workflow.</strong> Failed pulls go to an error workflow that retries up to three times with growing waits, then alerts finance on WhatsApp if the terminal still fails.</li>
+</ol>
+
+<h2>The hard parts</h2>
+<h3>Four statuses, not two</h3>
+<p>Beginners build matched versus unmatched. The brief asks for more because finance treats each case differently. A missing settlement is money the acquirer owes. A partial amount is a dispute. An extra settlement, one with no matching sale, is either a duplicate capture or a sale that never reached the ledger, and both need investigating. Name them precisely and finance knows what to do with each one.</p>
+<h3>Exponential backoff</h3>
+<p>Retrying a failing API immediately usually fails again. Waiting longer each time, for example 1, then 2, then 4 minutes, gives a struggling endpoint room to recover. Store <code>retry_count</code> and <code>last_retry_at</code> on the raw row so the retry state survives between executions and a human can see what happened.</p>
+<h3>Idempotent item inserts</h3>
+<p>If a run dies halfway through, the next run must not insert the same settlement items twice. Give each item a natural key, terminal plus settlement transaction ID, and use upserts with a unique constraint. Then a re-run is always safe, which is exactly what you want at 2am when nobody is watching.</p>
+
+<h2>What our graders look for</h2>
+<ul>
+<li><strong>Nightly structure and orchestration (25%):</strong> the schedule, run metadata, terminal loop and fetch branching are clear on the canvas.</li>
+<li><strong>Raw ingestion and settlement_hash dedupe (20%):</strong> pulling the same file twice stores it once.</li>
+<li><strong>Normalisation and reconciliation logic (25%):</strong> every sale ends in one of the four statuses, with the discrepancy in naira.</li>
+<li><strong>Retry behaviour (20%):</strong> the test endpoint that fails once then succeeds is recovered automatically, and a permanently failing one alerts finance.</li>
+<li><strong>Run-level audit and notifications (10%):</strong> the audit log, exception sheet and nightly WhatsApp summary.</li>
+</ul>
+<p>Every criterion answers a question a finance lead would ask: can I trust it, will it run without me, and will it tell me when it cannot?</p>
+
+<h2>Pricing and pitching this job</h2>
+<p>The brief values this at USD 800 to 2,000 for setup plus a monthly retainer. The pitch writes itself from the client's own numbers: two hours a night of a finance lead's time, and up to ₦900,000 a month that cannot be explained. If the reconciler recovers even part of that, it pays for itself quickly. Demonstrate it with the brief's test cases: a clean file, a missing transaction, a partial amount, a failing endpoint and a duplicate payload, all resolved in one run.</p>
+
+<p>New Arena briefs drop every Monday in the app at <a href="https://app.automatenaija.com/login">app.automatenaija.com</a>, and every Beginner brief is free, so pick one and build it this week.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What is POS settlement reconciliation?</h3>
+      <p>It is checking that the money your bank actually settled for card payments matches the sales your till recorded. Each terminal settles in batches, and some transactions fail, settle twice or settle for less. Reconciliation matches settlements to sales by transaction ID and amount, so every gap is found while it can still be disputed with the acquirer.</p>
+      <h3>Why run the reconciliation at night?</h3>
+      <p>Banks and acquirers settle card payments in windows, usually after the trading day ends. Running at about 2am Lagos time means the day's settlements are available, the store is closed, and the finance team finds a finished exception report waiting for them in the morning instead of starting the job themselves.</p>
+      <h3>How do I retry a failed API call in n8n?</h3>
+      <p>For simple cases, turn on Retry On Fail in the node settings. For anything that must survive between runs, record the failure and a retry count in your database, and let an error workflow or a scheduled retry pass wait longer each time before trying again. After a set number of attempts, stop and alert a person instead of retrying forever.</p>
+      <h3>Can this work with Google Sheets instead of Supabase?</h3>
+      <p>For a small shop, yes, but at 1,200 transactions a day Sheets becomes slow and has no unique constraints to stop duplicate inserts. A database such as Supabase enforces uniqueness for you, which is what makes nightly re-runs safe. Many builds keep Sheets only for the exception list that finance reviews.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>More guides on building, fixing and shipping automations with n8n, Make and Zapier.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a><a href="../editorial.html">Editorial policy</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
