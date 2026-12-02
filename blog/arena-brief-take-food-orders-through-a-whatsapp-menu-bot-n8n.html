@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Take Food Orders Through a WhatsApp Bot Built in n8n</title>
+<meta name="description" content="How to take food orders through a WhatsApp menu bot in n8n: AI order parsing, price checks, kitchen handoff and human approval, from an Arena brief.">
+<link rel="canonical" href="https://automatenaija.com/blog/arena-brief-take-food-orders-through-a-whatsapp-menu-bot-n8n">
+
+<!-- Brand icons -->
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="color-scheme" content="dark light">
+
+<!-- Link preview: WhatsApp, Facebook, LinkedIn, Slack -->
+<meta property="og:site_name" content="Automate Naija">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://automatenaija.com/blog/arena-brief-take-food-orders-through-a-whatsapp-menu-bot-n8n">
+<meta property="og:title" content="Take Food Orders Through a WhatsApp Bot Built in n8n">
+<meta property="og:description" content="How to take food orders through a WhatsApp menu bot in n8n: AI order parsing, price checks, kitchen handoff and human approval, from an Arena brief.">
+<meta property="og:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:secure_url" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+<meta property="og:locale" content="en_NG">
+<meta property="article:published_time" content="2026-12-02T09:51:02.187004+00:00">
+
+<!-- Link preview: X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Take Food Orders Through a WhatsApp Bot Built in n8n">
+<meta name="twitter:description" content="How to take food orders through a WhatsApp menu bot in n8n: AI order parsing, price checks, kitchen handoff and human approval, from an Arena brief.">
+<meta name="twitter:image" content="https://automatenaija.com/assets/brand/og-image.png">
+<meta name="twitter:image:alt" content="Automate Naija - build powerful workflows, learn new skills and grow together">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Take Food Orders Through a WhatsApp Bot Built in n8n","description":"How to take food orders through a WhatsApp menu bot in n8n: AI order parsing, price checks, kitchen handoff and human approval, from an Arena brief.","datePublished":"2026-12-02T09:51:02.187004+00:00","dateModified":"2026-12-02T09:51:02.187004+00:00","inLanguage":"en-NG","keywords":"take food orders through whatsapp n8n","wordCount":1137,"mainEntityOfPage":"https://automatenaija.com/blog/arena-brief-take-food-orders-through-a-whatsapp-menu-bot-n8n","url":"https://automatenaija.com/blog/arena-brief-take-food-orders-through-a-whatsapp-menu-bot-n8n","image":"https://automatenaija.com/assets/brand/og-image.png","author":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com"},"publisher":{"@type":"Organization","name":"Automate Naija","url":"https://automatenaija.com","logo":{"@type":"ImageObject","url":"https://automatenaija.com/assets/brand/logo-mark.svg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a WhatsApp bot really understand free-text food orders?","acceptedAnswer":{"@type":"Answer","text":"Yes, for most orders, when an AI model is given the menu and asked to return structured items and quantities at temperature 0. It will still meet orders it cannot place, such as vague requests or unusual modifiers. A good build returns those as unmatched notes with low confidence and hands them to staff instead of guessing."}},{"@type":"Question","name":"Why should the AI not calculate the order total?","acceptedAnswer":{"@type":"Answer","text":"Language models are good at reading and bad at guaranteed arithmetic, and a wrong total costs real money and trust. Let the model identify items and quantities, then look up each price in your menu sheet and add everything up in a Code node. The total is then exact and always matches the menu."}},{"@type":"Question","name":"What do I need to connect WhatsApp to n8n?","acceptedAnswer":{"@type":"Answer","text":"This brief uses GreenAPI, which links a WhatsApp number to an instance and sends incoming messages to your n8n webhook. You reply by calling GreenAPI's send message endpoint from an HTTP Request node. Businesses with higher volumes often move to the official WhatsApp Business Platform later, and the workflow design stays largely the same."}},{"@type":"Question","name":"How does the staff approval step work?","acceptedAnswer":{"@type":"Answer","text":"When an order is unclear or the AI is unsure, the workflow writes it to an escalation record and notifies staff, for example by email with Approve and Edit links that call a second n8n webhook. Approving sends the confirmation to the customer and the ticket to the kitchen; editing lets staff correct the items first."}}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-4218810555810518">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4218810555810518"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="brand" aria-label="Automate Naija">
+      <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+      <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../index.html#ecosystem">Learn</a>
+      <a href="../index.html#arena">Build</a>
+      <a href="../index.html#community">Community</a>
+      <a href="../index.html#opportunities">Opportunities</a>
+      <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+      <a href="../blog/index.html" class="active">Blog</a>
+      <a href="../about.html">About</a>
+    </nav>
+
+    <div class="nav-act">
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-ghost">Log in</a>
+      <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-solid"><span class="join-long">Login/SignUp</span><span class="join-short">Login</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="i" style="width:24px;height:24px"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html#ecosystem">Learn</a>
+    <a href="../index.html#arena">Build</a>
+    <a href="../index.html#community">Community</a>
+    <a href="../index.html#opportunities">Opportunities</a>
+    <a href="https://app.automatenaija.com/n8n">Hosted n8n</a>
+    <a href="../blog/index.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../careers.html">Careers</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line">Log in</a>
+  </div>
+
+</header>
+
+<!-- Outside <header> on purpose: the header has a backdrop-filter, which would
+     make position:fixed resolve against the header instead of the viewport and
+     park this button on top of the mobile menu button. -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme"><span id="themeGlyph">☼</span></button>
+
+<div class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / Explainer</p>
+    <span class="eyebrow">Explainer</span>
+    <h1>Take Food Orders Through a WhatsApp Bot Built in n8n</h1>
+    <p class="lede">An Arena brief about a Calabar restaurant losing money to mistyped WhatsApp orders, and how to build an n8n bot that customers and staff can both trust.</p>
+    <div class="post-meta">
+      <span>By the <a href="../about.html">Automate Naija team</a></span><span>&middot;</span><span><time datetime="2026-12-02T09:51:02.187004+00:00">2 December 2026</time></span><span>&middot;</span><span>6 min read</span><span>&middot;</span><a href="../editorial.html">How we write guides</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="wrap">
+    <article class="prose rv">
+
+<p>This Arena brief asks builders to take food orders through a WhatsApp menu bot built in n8n for a small restaurant in Calabar. The bot reads free-text orders, turns them into menu items with correct totals, sends a clean ticket to the kitchen, and hands messy orders to a person instead of guessing.</p>
+
+<h2>The business behind the brief</h2>
+<p>The brief's restaurant, Mama Nne Eats, is an Arena scenario: a popular small restaurant that takes 60 to 120 orders a week on one WhatsApp Business number, mostly in English with some pidgin. Staff read each message, look up prices, add up totals and message the kitchen.</p>
+<p>The brief puts numbers on what that costs. Six to ten orders a week come out wrong. Each one takes 20 to 45 minutes on the phone to fix and costs roughly ₦1,500 to ₦4,000 in wasted food and lost table turnover. Staff spend about 10 hours a week typing and checking prices, and some customers give up while waiting for a confirmation. None of this is unusual. It is what happens when a growing restaurant's order system is one busy phone.</p>
+
+<h2>What the automation has to do</h2>
+<ul>
+<li>Receive WhatsApp messages through GreenAPI and ignore repeats of the same message.</li>
+<li>Show the menu when asked and parse free-text orders such as "2 jollof rice and 1 small egusi, deliver to Etta Agbor, COD" into items and quantities.</li>
+<li>Price the order from the menu sheet, not from the AI, and add tax and delivery.</li>
+<li>Log the order, offer a payment link or cash on delivery, and send a formatted ticket to the kitchen.</li>
+<li>Escalate to staff for approval or editing when the order is unclear, out of the delivery area, or the AI is not confident.</li>
+</ul>
+
+<h2>How to approach the build</h2>
+<ol>
+<li><strong>Normalise the incoming message first.</strong> GreenAPI webhooks come in a few shapes, for example plain text and extended text messages. A <code>Code</code> node that always outputs the same fields (sender phone, name, text, message ID, timestamp) saves every later node from checking for missing values.</li>
+<li><strong>Deduplicate by message ID.</strong> Look up the message ID in the <code>Logs</code> tab before doing anything. If it is there, stop. Webhooks can be delivered more than once, and a duplicated order is a duplicated meal.</li>
+<li><strong>Let the AI read, not count.</strong> Ask OpenAI, at temperature 0 with a structured output schema, to return item names, quantities, modifiers, delivery details, payment preference and a confidence value. Do not ask it for prices or totals.</li>
+<li><strong>Price in code, from the menu.</strong> Match each parsed item to the <code>Menu</code> tab and compute subtotal, tax, delivery fee and total in a <code>Code</code> node. An item that does not match the menu is a reason to escalate, not to guess.</li>
+<li><strong>Branch on confidence and completeness.</strong> An <code>If</code> node sends complete, confident orders to confirmation and the kitchen. Anything else, such as "I want food now" or a delivery to Lagos, goes to a staff escalation with Approve and Edit options.</li>
+<li><strong>Confirm and log every outbound message.</strong> The customer gets an itemised summary and the payment option. Every message in both directions is written to <code>Logs</code>, which is how staff answer "did the customer confirm?" later.</li>
+</ol>
+
+<h2>The hard parts</h2>
+<h3>Deterministic AI</h3>
+<p>The brief stresses that staff must be able to trust the totals. That comes from the split of responsibilities above: the model only translates language into structure, and everything with a price is calculated from the sheet. Temperature 0 and a strict schema make the parsing repeatable; code makes the money exact.</p>
+<h3>Modifiers and pidgin</h3>
+<p>"No pepper in one" and "add suya stick" are where simple parsers fail. Give the model the menu in the prompt, ask it to attach modifiers to the item they belong to, and return anything it cannot place as an unmatched note. Unmatched notes are a trigger for staff review, which is fine. The aim is not to automate every order. It is to stop the wrong ones.</p>
+<h3>Knowing when to hand over</h3>
+<p>An escalation path is not a failure of the bot; it is the feature that makes it safe to switch on. The brief's test messages deliberately include an out-of-area delivery and a vague request, so graders can see the bot step aside correctly.</p>
+
+<h2>What our graders look for</h2>
+<ul>
+<li><strong>Intake, parsing, dedupe, price validation and kitchen handoff (30%):</strong> the core path works end to end.</li>
+<li><strong>OpenAI structured parsing (20%):</strong> deterministic settings and a schema, visible in the configuration.</li>
+<li><strong>Google Sheets records and notes (20%):</strong> orders, kitchen tickets and logs written correctly.</li>
+<li><strong>Staff escalation and approval (15%):</strong> unclear orders reach a person, who can approve or edit them.</li>
+<li><strong>Customer confirmation and outbound logging (15%):</strong> the customer always knows where their order stands.</li>
+</ul>
+
+<h2>Pricing and pitching this job</h2>
+<p>The brief values this at $250 to $600 fixed. A restaurant owner will understand the pitch in their own numbers: fewer wrong orders, less food thrown away, staff back on the floor instead of on the phone, and customers who get a confirmation in seconds. Demonstrate it with the four test messages from the brief, including the two that the bot correctly refuses to handle alone.</p>
+
+<p>New Arena briefs drop every Monday in the app at <a href="https://app.automatenaija.com/login">app.automatenaija.com</a>, and every Beginner brief is free, so pick one and build it this week.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Can a WhatsApp bot really understand free-text food orders?</h3>
+      <p>Yes, for most orders, when an AI model is given the menu and asked to return structured items and quantities at temperature 0. It will still meet orders it cannot place, such as vague requests or unusual modifiers. A good build returns those as unmatched notes with low confidence and hands them to staff instead of guessing.</p>
+      <h3>Why should the AI not calculate the order total?</h3>
+      <p>Language models are good at reading and bad at guaranteed arithmetic, and a wrong total costs real money and trust. Let the model identify items and quantities, then look up each price in your menu sheet and add everything up in a Code node. The total is then exact and always matches the menu.</p>
+      <h3>What do I need to connect WhatsApp to n8n?</h3>
+      <p>This brief uses GreenAPI, which links a WhatsApp number to an instance and sends incoming messages to your n8n webhook. You reply by calling GreenAPI's send message endpoint from an HTTP Request node. Businesses with higher volumes often move to the official WhatsApp Business Platform later, and the workflow design stays largely the same.</p>
+      <h3>How does the staff approval step work?</h3>
+      <p>When an order is unclear or the AI is unsure, the workflow writes it to an escalation record and notifies staff, for example by email with Approve and Edit links that call a second n8n webhook. Approving sends the confirmation to the customer and the ticket to the kitchen; editing lets staff correct the items first.</p>
+
+      <hr>
+      <p><strong>Build it with us.</strong> The community is free and the build track teaches this kind of automation week by week: <a href="../index.html#pricing">see pricing</a> or <a href="../index.html#community">join the community</a>.</p>
+    </article>
+
+    <div class="band rv" style="margin-top:40px;">
+      <h2>Keep reading</h2>
+      <p>More guides on building, fixing and shipping automations with n8n, Make and Zapier.</p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn btn-solid btn-lg">All posts</a>
+        <a href="https://app.automatenaija.com/login" data-link="app" class="btn btn-line btn-lg">Start building</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="../index.html" class="brand" aria-label="Automate Naija" style="margin-bottom:6px;">
+          <img class="mark" src="../assets/brand/logo-mark.svg" alt="" width="64" height="64" decoding="async">
+          <span class="brand-name" aria-hidden="true">utomate<span class="brand-name-accent">Naija</span></span>
+        </a>
+        <p>Building the infrastructure that connects Nigerian automation builders with skills and impact.</p>
+      </div>
+      <details class="fgroup"><summary><h5>Platform</h5></summary><div class="fcol"><a href="../index.html#ecosystem">Learn</a><a href="../index.html#arena">Build</a><a href="../index.html#community">Community</a><a href="../index.html#opportunities">Opportunities</a><a href="../index.html#pricing">Pricing</a></div></details>
+      <details class="fgroup"><summary><h5>Resources</h5></summary><div class="fcol"><a href="https://app.automatenaija.com/n8n">Hosted n8n</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">FAQ</a><a href="../index.html#tutors">Meet the tutors</a><a href="https://app.automatenaija.com/login" data-link="app">Log in to the app</a></div></details>
+      <details class="fgroup"><summary><h5>Company</h5></summary><div class="fcol"><a href="../about.html">About us</a><a href="../careers.html">Careers</a><a href="../partners.html">Partner with us</a><a href="../contact.html">Contact</a><a href="../editorial.html">Editorial policy</a></div></details>
+      <div class="fnews">
+        <h5>Stay in the loop</h5>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5;">Get the latest challenges, resources and opportunities delivered to your inbox.</p>
+        <form class="signup">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+          <button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span data-year>2026</span> Automate Naija. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a></span>
+      <span class="fsocial">
+        <a href="#" data-social="twitter" aria-label="X (Twitter)"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="linkedin" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+        <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+      </span>
+      <span class="mono">Built in Naija. For the world. &#127475;&#127468;</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';s.onload=function(){if(window.anDrawIcons)anDrawIcons();};document.head.appendChild(s);"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
