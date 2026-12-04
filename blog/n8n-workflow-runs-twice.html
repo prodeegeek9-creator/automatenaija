@@ -195,7 +195,7 @@ RETURNING idempotency_key;
 <ul>
   <li>Require an <code>Idempotency-Key</code> from producers. Make this part of API docs or webhook setup in Nigeria-based clients and vendors.</li>
   <li>Make the dedupe table tiny and fast, add a TTL cleanup job if needed to avoid indefinite growth.</li>
-  <li>Monitor duplicates with a small dashboard or alert when an <code>INSERT</code> returns zero rows unexpectedly often. See our post on alerts for n8n failures for monitoring ideas: <a href="https://automatenaija.com/blog/n8n-alert-when-workflow-fails">N8n alert when workflow fails</a>.</li>
+  <li>Monitor duplicates with a small dashboard or alert when an <code>INSERT</code> returns zero rows unexpectedly often. Our <a href="https://automatenaija.com/blog/n8n-error-handling-workflow">n8n error handling workflow guide</a> shows how to get alerted when a workflow fails.</li>
   <li>Test failure modes: simulate slow responses, simulate the sender retrying after 5 seconds, and confirm only one side effect occurs.</li>
   <li>When you cannot change the sender, rely on server-side computed keys (digest of payload) and stricter insert checks.</li>
 </ul>

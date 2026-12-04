@@ -1,0 +1,18 @@
+# Posts removed or merged on 3 December 2026 (AdSense "low value content" cleanup).
+# Merged posts send readers to the post that now covers the topic; removed ones return 404.
+/blog/n8n-api-timed-out-retry /blog/n8n-workflow-runs-twice 301
+/blog/n8n-api-timed-out-retry.html /blog/n8n-workflow-runs-twice 301
+/blog/retry-from-the-failed-node-n8n /blog/n8n-workflow-runs-twice 301
+/blog/retry-from-the-failed-node-n8n.html /blog/n8n-workflow-runs-twice 301
+/blog/n8n-alert-when-workflow-fails /blog/n8n-error-handling-workflow 301
+/blog/n8n-alert-when-workflow-fails.html /blog/n8n-error-handling-workflow 301
+/blog/how-to-send-whatsapp-notification /blog/automate-whatsapp-messages-from-google-sheets 301
+/blog/how-to-send-whatsapp-notification.html /blog/automate-whatsapp-messages-from-google-sheets 301
+/blog/automate-food-delivery-order-notifications /blog/arena-brief-take-food-orders-through-a-whatsapp-menu-bot-n8n 301
+/blog/automate-food-delivery-order-notifications.html /blog/arena-brief-take-food-orders-through-a-whatsapp-menu-bot-n8n 301
+/blog/make-com-outreach-automation-debug /blog/make-com-error-handlers 301
+/blog/make-com-outreach-automation-debug.html /blog/make-com-error-handlers 301
+/blog/n8n-oauth2-refresh-token /blog/google-sheets-oauth-error 301
+/blog/n8n-oauth2-refresh-token.html /blog/google-sheets-oauth-error 301
+/blog/n8n-http-request-node-returns-401 /blog/n8n-webhook-not-receiving-data 301
+/blog/n8n-http-request-node-returns-401.html /blog/n8n-webhook-not-receiving-data 301

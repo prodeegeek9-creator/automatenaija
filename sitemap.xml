@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://automatenaija.com/about</loc></url>
-  <url><loc>https://automatenaija.com/blog/ai-agent-modify-n8n-workflows</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://automatenaija.com/blog/arena-brief-collect-rent-through-paystack-and-issue-receipts</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://automatenaija.com/blog/arena-brief-log-generator-fuel-top-ups-and-alert-when-diesel-runs-low</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://automatenaija.com/blog/arena-brief-manage-a-clinic-s-hmo-claims-from-visit-to-payment-zapier</loc><lastmod>2026-12-02</lastmod></url>
@@ -12,31 +11,19 @@
   <url><loc>https://automatenaija.com/blog/arena-brief-run-an-ajo-that-tracks-reminds-and-flags-defaulters</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://automatenaija.com/blog/arena-brief-take-food-orders-through-a-whatsapp-menu-bot-n8n</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://automatenaija.com/blog/arena-brief-track-container-returns-and-charge-late-demurrage-make-com</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/automate-food-delivery-order-notifications</loc><lastmod>2026-10-27</lastmod></url>
   <url><loc>https://automatenaija.com/blog/automate-whatsapp-messages-from-google-sheets</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://automatenaija.com/blog/google-sheets-oauth-error</loc><lastmod>2026-10-08</lastmod></url>
   <url><loc>https://automatenaija.com/blog/how-the-automation-arena-works</loc></url>
-  <url><loc>https://automatenaija.com/blog/how-to-send-whatsapp-notification</loc><lastmod>2026-10-24</lastmod></url>
   <url><loc>https://automatenaija.com/blog</loc></url>
   <url><loc>https://automatenaija.com/blog/make-com-error-handlers</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://automatenaija.com/blog/make-com-google-sheets-watch-changes</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/make-com-outreach-automation-debug</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/n8n-access-token-usage-metadata</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/n8n-alert-when-workflow-fails</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/n8n-api-timed-out-retry</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://automatenaija.com/blog/n8n-chat-trigger-failed-to-receive-response</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://automatenaija.com/blog/n8n-error-handling-workflow</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://automatenaija.com/blog/n8n-execution-limit-reached</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/n8n-http-request-node-returns-401</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/n8n-mirrorfly-video-conferencing</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/n8n-nodes-handling-data-stream</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/n8n-oauth2-refresh-token</loc><lastmod>2026-10-14</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/n8n-polling-trigger-stops</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://automatenaija.com/blog/n8n-schedule-trigger-timezone</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://automatenaija.com/blog/n8n-webhook-not-receiving-data</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://automatenaija.com/blog/n8n-workflow-runs-twice</loc><lastmod>2026-10-11</lastmod></url>
   <url><loc>https://automatenaija.com/blog/n8n-workflow-succeeded-but-did-nothing</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://automatenaija.com/blog/retry-from-the-failed-node-n8n</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://automatenaija.com/blog/self-hosted-n8n-locked-out</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://automatenaija.com/blog/whatsapp-business-cloud-connection-stuck</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://automatenaija.com/blog/why-we-built-automate-naija</loc></url>
