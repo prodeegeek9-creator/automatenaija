@@ -165,7 +165,7 @@ psql "$DATABASE_URL" -c "UPDATE public.users SET password_reset_token = NULL, pa
 <h2>When to get help</h2>
 <p>If the Postgres schema on your instance differs and the SQL above fails, or if you cannot access the Railway database URL, stop and ask for support. Reach out on the n8n community forum with your Railway error message and a minimal description, or open Railway support if the project is inaccessible. If you are uncomfortable running SQL against your production database, get a developer to assist so you avoid accidental data loss.</p>
 
-<p>After you regain access, re-enable proper email by adding <code>N8N_SMTP_HOST</code> and related vars, test the forgot password flow, and then rotate the admin password. For deeper debugging of nodes and flows after the upgrade, see related guides like our post on <a href="https://automatenaija.com/blog/n8n-nodes-handling-data-stream">Fix n8n nodes handling data stream issues</a>.</p>
+<p>After you regain access, re-enable proper email by adding <code>N8N_SMTP_HOST</code> and related vars, test the forgot password flow, and then rotate the admin password.</p>
 
 <p>If you want to learn how to build automations and manage deployments like this, learn with <a href="https://automatenaija.com">Automate Naija</a>.</p>
 

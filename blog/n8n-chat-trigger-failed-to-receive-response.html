@@ -140,7 +140,7 @@
 
 <h2>Tool-specific notes for n8n, Make.com and Zapier</h2>
 <ul>
-  <li><strong>n8n</strong>: Use the <code>OpenAI</code> node or the <code>HTTP Request</code> node for direct API calls. In the OpenAI node, toggle <code>Stream</code> in Options to match the Chat Trigger. Inspect credential restrictions in the Credentials section. For data stream problems see our guide: <a href="https://automatenaija.com/blog/n8n-nodes-handling-data-stream">Fix n8n nodes handling data stream issues</a>.</li>
+  <li><strong>n8n</strong>: Use the <code>OpenAI</code> node or the <code>HTTP Request</code> node for direct API calls. In the OpenAI node, toggle <code>Stream</code> in Options to match the Chat Trigger. Inspect credential restrictions in the Credentials section.</li>
   <li><strong>Make.com</strong>: Scenarios use modules that also support streaming differently. If your Make.com module is not receiving a streamed response, switch to non-streamed completions or add a module that buffers output. Check scenario scheduling and execution limits if you observe repeated timeouts.</li>
   <li><strong>Zapier</strong>: Zap steps expect discrete responses. If you rely on streaming, change to a non-stream response. Confirm Zapier’s connection to OpenAI by testing the connection in the Zap editor and capturing the exact API error code in the Zap run history.</li>
 </ul>
