@@ -1,0 +1,15 @@
+# Security headers for every page of the marketing site (Cloudflare Pages
+# reads this file the same way it reads _redirects).
+#
+# frame-ancestors / X-Frame-Options: no other site may frame these pages and
+# disguise a click on them. AdSense is unaffected: its ads are frames this
+# site contains, not frames around it. object-src and base-uri close two old
+# ways of loading script that nothing here uses. No script policy yet: AdSense
+# loads from hosts that change without notice, and a policy that blocks one of
+# them is an ad slot that silently goes blank.
+/*
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000

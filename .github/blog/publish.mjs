@@ -53,29 +53,44 @@ function inlineCode(html) {
 }
 
 // Allow-list sanitiser for the model's HTML. Anything that is not a plain,
-// allowed tag is escaped into visible text rather than silently passed on.
+// allowed tag is dropped, and every < or > left over between tags is escaped
+// into visible text. That second half is what makes it a sanitiser: dropping a
+// tag can join the text on either side of it into a new one, so with tags
+// alone `<<b>img src=x onerror=...>` came out the other end as a working
+// <img onerror>. A tag also may not contain a "<" of its own.
+const TAG = /<\/?([a-zA-Z0-9]+)([^<>]*)>/g;
+const escapeText = (text) => text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function allowedTag(tag, name, attrs) {
+  const n = name.toLowerCase();
+  if (!ALLOWED.has(n)) return '';
+  const closing = tag.startsWith('</');
+  if (closing) return n === 'br' ? '' : `</${n}>`;
+  if (n !== 'a') return `<${n}>`;
+  const m = attrs.match(/href\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i);
+  const href = m ? (m[2] ?? m[3] ?? m[4] ?? '').trim() : '';
+  if (/^https?:\/\//i.test(href)) {
+    const internal = href.startsWith(SITE) || href.startsWith('https://app.automatenaija.com');
+    return internal
+      ? `<a href="${esc(href)}">`
+      : `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">`;
+  }
+  if (/^(\/(?![\/\\])|#|\.\.?\/)/.test(href)) return `<a href="${esc(href)}">`;
+  return '<a>';
+}
+
 function sanitize(html) {
   const cleaned = String(html ?? '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|iframe|object|embed|svg|math|template)[\s\S]*?<\/\1\s*>/gi, '');
 
-  return cleaned.replace(/<\/?([a-zA-Z0-9]+)([^>]*)>/g, (tag, name, attrs) => {
-    const n = name.toLowerCase();
-    if (!ALLOWED.has(n)) return '';
-    const closing = tag.startsWith('</');
-    if (closing) return n === 'br' ? '' : `</${n}>`;
-    if (n !== 'a') return `<${n}>`;
-    const m = attrs.match(/href\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i);
-    const href = m ? (m[2] ?? m[3] ?? m[4] ?? '').trim() : '';
-    if (/^https?:\/\//i.test(href)) {
-      const internal = href.startsWith(SITE) || href.startsWith('https://app.automatenaija.com');
-      return internal
-        ? `<a href="${esc(href)}">`
-        : `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">`;
-    }
-    if (/^(\/|#|\.\.?\/)/.test(href)) return `<a href="${esc(href)}">`;
-    return '<a>';
-  });
+  let out = '';
+  let last = 0;
+  for (const m of cleaned.matchAll(TAG)) {
+    out += escapeText(cleaned.slice(last, m.index)) + allowedTag(m[0], m[1], m[2]);
+    last = m.index + m[0].length;
+  }
+  return out + escapeText(cleaned.slice(last));
 }
 
 const wordCount = (html) =>
@@ -140,7 +155,7 @@ function render(template, post) {
     DATE: esc(lagosDate(post.created_at)),
     KICKER: esc(post.kicker || 'Guide'),
     LEDE: esc(post.lede),
-    READ: String(post.read_minutes || Math.max(3, Math.ceil(post.word_count / 220))),
+    READ: esc(post.read_minutes || Math.max(3, Math.ceil(post.word_count / 220))),
     BODY: sanitize(inlineCode(post.body_html)),
     FAQ: faqHtml,
     JSONLD: jsonForScript({ '@context': 'https://schema.org', '@graph': graph }),
