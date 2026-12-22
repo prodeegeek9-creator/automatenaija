@@ -37,7 +37,24 @@
         "where do i start",
         "account"
       ],
-      "a": "Create your free account at https://app.automatenaija.com/login, no card needed. Then:\n1. Add a clear photo of your face on /profile.\n2. Open this week's builds at /challenges. Your first build is free and never closes, and every Beginner build is free.\n\nWant to learn from zero first? After signing up, open /learn to see the whole course outline before you pay."
+      "a": "Create your free account at https://app.automatenaija.com/login, no card needed. Then:\n1. Add a clear photo of your face on /profile.\n2. Open this week's builds at /challenges. Your first build is free and never closes, and every Beginner build is free.\n\nThe Learn automation course is coming soon: after signing up, tap **Tell me when it opens** on /learn and we'll let you know the moment it does."
+    },
+    {
+      "id": "learn",
+      "k": [
+        "learn",
+        "course",
+        "learn course",
+        "syllabus",
+        "curriculum",
+        "lessons",
+        "lesson",
+        "classes",
+        "cohort",
+        "learning hub",
+        "learn ai automation"
+      ],
+      "a": "The Learn automation course is coming soon. It isn't open yet, so there's nothing to buy, paid or free. Create your free account at https://app.automatenaija.com/login, then tap **Tell me when it opens** on /learn and we'll let you know the moment it does.\n\nIn the meantime you can learn by building: a new real build every week, on a build track at /track. Beginner for 4 weeks is free."
     },
     {
       "id": "whatsapp-join",
@@ -188,7 +205,7 @@
         "what do the paid plans unlock",
         "upgrade"
       ],
-      "a": "Pricing:\n- **Beginner builds and the community:** free for every member\n- **Intermediate:** ₦8,000 (normally ₦12,000) for 60 days\n- **Expert:** ₦10,000 (normally ₦20,000) for 60 days\n- **Learn AI Automation course:** ₦10,000 once, yours to keep\n- **Hosted n8n:** ₦3,000/month, first 30 days free\n\nA plan unlocks its own level's builds only (Intermediate does not include Expert). The discount is for the first 100 subscribers on the paid levels. See /pricing."
+      "a": "Pricing:\n- **Beginner builds (weeks 1 to 4) and the community:** free for every member\n- **Intermediate:** ₦8,000 (normally ₦12,000) for 60 days\n- **Expert:** ₦10,000 (normally ₦20,000) for 60 days\n- **Learn automation course:** not open yet\n- **Hosted n8n:** ₦3,000/month, first 30 days free\n\nA plan unlocks its own level's builds only (Intermediate does not include Expert). The discount is for the first 100 subscribers on the paid levels. See /pricing."
     },
     {
       "id": "levels",
@@ -247,24 +264,7 @@
         "60 days",
         "plan ended"
       ],
-      "a": "An Intermediate or Expert plan lasts 60 days from payment. When it ends you keep everything you already earned (stacks, credentials, portfolio), and you can renew from /pricing to keep getting that level's builds. The Learn course is paid once and never expires."
-    },
-    {
-      "id": "learn",
-      "k": [
-        "learn",
-        "course",
-        "learn course",
-        "syllabus",
-        "curriculum",
-        "lessons",
-        "lesson",
-        "classes",
-        "cohort",
-        "learning hub",
-        "learn ai automation"
-      ],
-      "a": "Learn AI Automation is a 13-week course for complete beginners: Zapier, Make and n8n one tool at a time, then APIs, payments, AI and building for clients, ending in a capstone for a real business. Every class has notes, resources and a practice task, plus live classes with your cohort.\n\nIt costs ₦10,000 once and it is yours to keep. Open /learn to see the full outline before you pay. If you join mid-cohort, the weeks already covered open straight away."
+      "a": "An Intermediate or Expert plan lasts 60 days from payment. When it ends you keep everything you already earned (stacks, credentials, portfolio), and you can renew from /pricing to keep getting that level's builds."
     },
     {
       "id": "live-class",
@@ -279,7 +279,7 @@
         "zoom",
         "meet"
       ],
-      "a": "Live classes run inside the app, in /learn. The join button opens about ten minutes before the class starts. After a class, its recording link appears in the same place."
+      "a": "Live classes show at the top of /challenges and on your dashboard. The join button opens about ten minutes before a class starts, and its recording link appears in the same place afterwards."
     },
     {
       "id": "ai-video",
@@ -546,7 +546,7 @@
         "complete beginner",
         "never coded"
       ],
-      "a": "No coding experience is needed. Beginner builds are free, with a step-by-step guide on each one. If you would like a structured path from zero, the Learn course (₦10,000 once) covers Zapier, Make and n8n one tool at a time. Open /learn to see the outline."
+      "a": "No coding experience is needed. Beginner builds are free, with a step-by-step guide on each one. A build track at /track gives you a new build each week at your own pace, and Beginner for 4 weeks is free."
     },
     {
       "id": "jobs",
@@ -795,9 +795,9 @@
 
   var APP = 'https://app.automatenaija.com';
 
-  var JUNE_GREETING = "Hi, I'm June 👋 Ask me about Automate Naija (prices, the free Beginner builds, the Learn course, credentials) or about AI automation: n8n, Make, Zapier, webhooks, APIs and AI agents.";
+  var JUNE_GREETING = "Hi, I'm June 👋 Ask me about Automate Naija (prices, the free Beginner builds, build tracks, credentials) or about AI automation: n8n, Make, Zapier, webhooks, APIs and AI agents.";
 
-  var JUNE_FALLBACK = "I don't have a ready answer for that one. Try asking it a simpler way, or ask me about:\n- prices, plans and the free Beginner builds\n- the Learn course, credentials and squads\n- n8n, webhooks, APIs, errors and AI agents\n\nSign up free at " + APP + "/login and ask June inside the app: there she can answer anything about AI automation.";
+  var JUNE_FALLBACK = "I don't have a ready answer for that one. Try asking it a simpler way, or ask me about:\n- prices, plans and the free Beginner builds\n- build tracks, credentials and squads\n- n8n, webhooks, APIs, errors and AI agents\n\nSign up free at " + APP + "/login and ask June inside the app: there she can answer anything about AI automation.";
 
   var JUNE_SUGGESTIONS = [
     "What's the pricing?",

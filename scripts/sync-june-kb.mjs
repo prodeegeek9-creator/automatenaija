@@ -22,14 +22,29 @@ if (!source) {
 const { JUNE_KB } = await import(pathToFileURL(resolve(source)).href);
 if (!Array.isArray(JUNE_KB) || !JUNE_KB.length) throw new Error('No JUNE_KB array in ' + source);
 
+// The app's own entry, for a site answer that keeps the app's keywords.
+function appEntry(id) {
+  const entry = JUNE_KB.find((e) => e.id === id);
+  if (!entry) throw new Error('No "' + id + '" entry in ' + source);
+  return entry;
+}
+
 // Answers only a visitor needs. Kept here because the app has no use for them.
+// An entry with the same id as one of the app's replaces it on this site.
 const SITE_ONLY = [
   {
     id: 'signup',
     k: ['sign up', 'signup', 'register', 'registration', 'create account', 'create an account', 'open an account',
       'join', 'how do i join', 'how can i join', 'log in', 'login', 'start free', 'get started', 'how do i start',
       'where do i start', 'account'],
-    a: "Create your free account at https://app.automatenaija.com/login, no card needed. Then:\n1. Add a clear photo of your face on /profile.\n2. Open this week's builds at /challenges. Your first build is free and never closes, and every Beginner build is free.\n\nWant to learn from zero first? After signing up, open /learn to see the whole course outline before you pay.",
+    a: "Create your free account at https://app.automatenaija.com/login, no card needed. Then:\n1. Add a clear photo of your face on /profile.\n2. Open this week's builds at /challenges. Your first build is free and never closes, and every Beginner build is free.\n\nThe Learn automation course is coming soon: after signing up, tap **Tell me when it opens** on /learn and we'll let you know the moment it does.",
+  },
+  {
+    // The Learn course is not open yet. The app's answer also offers June's
+    // "Your path" card, which only exists inside the app.
+    id: 'learn',
+    k: appEntry('learn').k,
+    a: "The Learn automation course is coming soon. It isn't open yet, so there's nothing to buy, paid or free. Create your free account at https://app.automatenaija.com/login, then tap **Tell me when it opens** on /learn and we'll let you know the moment it does.\n\nIn the meantime you can learn by building: a new real build every week, on a build track at /track. Beginner for 4 weeks is free.",
   },
   {
     id: 'whatsapp-join',

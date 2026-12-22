@@ -88,6 +88,11 @@ pricing (Learn, the Automate levels and first-100 prices, hosted n8n), the FAQ,
 and the tutors (names, roles, photos, links). June's answers live once, in
 `assets/june.js` (see **June** below).
 
+The Learn course is not open yet. Both templates show its card as coming soon,
+with no price, and send people to the app's `/learn` page, where "Tell me when
+it opens" puts them on the list. When the course opens, the card, the FAQ and
+June's `learn` answer (below) change together.
+
 **Going back to Classic:** rename `index.html` to `canvas.html` and `classic.html`
 to `index.html`; in the new `index.html` remove the `noindex` meta and point its
 `brand` link back at `index.html`; in `canvas.html` add `noindex` and set its
@@ -110,8 +115,10 @@ repo's root with the app checked out beside it, then commit `assets/june.js`:
 node scripts/sync-june-kb.mjs ../automate-naija-app/src/lib/juneKb.js
 ```
 
-The script puts two visitor-only answers first (signing up, and the WhatsApp
-community), which are kept in the script itself. App pages named in an answer,
+The script puts three visitor-only answers first (signing up, the Learn
+course, and the WhatsApp community), which are kept in the script itself. The
+Learn one replaces the app's, which also offers June's "Your path" card, a part
+of the app's chat this site doesn't have; it keeps the app's keywords. App pages named in an answer,
 like `/challenges`, link to `https://app.automatenaija.com/challenges`.
 
 Matching is the app's: a short question mostly about one answer gets it; a
