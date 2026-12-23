@@ -37,7 +37,7 @@
         "where do i start",
         "account"
       ],
-      "a": "Create your free account at https://app.automatenaija.com/login, no card needed. Then:\n1. Add a clear photo of your face on /profile.\n2. Open this week's builds at /challenges. Your first build is free and never closes, and every Beginner build is free.\n\nThe Learn automation course is coming soon: after signing up, tap **Tell me when it opens** on /learn and we'll let you know the moment it does."
+      "a": "Create your free account at https://app.automatenaija.com/login, no card needed. Then:\n1. Add a clear photo of your face on /profile.\n2. Open this week's builds at /challenges. Your first build is free and never closes, and Beginner builds for weeks 1 to 4 are free.\n\nThe Learn automation course is coming soon: after signing up, tap **Tell me when it opens** on /learn and we'll let you know the moment it does."
     },
     {
       "id": "learn",
@@ -153,7 +153,7 @@
         "start building",
         "free build"
       ],
-      "a": "To submit a build:\n1. Add a clear photo of your face on /profile (needed before your first submission).\n2. Open /challenges and pick a build at your level. Your first build is free and never closes, and every Beginner build is free.\n3. Read the brief and use the starter kit.\n4. Build the workflow in n8n, Make or Zapier, then submit it on the build's page.\n\nThe grader marks it in about a minute with a score and feedback on what to fix."
+      "a": "To submit a build:\n1. Add a clear photo of your face on /profile (needed before your first submission).\n2. Open /challenges and pick a build at your level. Your first build is free and never closes, and Beginner builds for weeks 1 to 4 are free.\n3. Read the brief and use the starter kit.\n4. Build the workflow in n8n, Make or Zapier, then submit it on the build's page.\n\nThe grader marks it in about a minute with a score and feedback on what to fix."
     },
     {
       "id": "grading",
@@ -205,7 +205,7 @@
         "what do the paid plans unlock",
         "upgrade"
       ],
-      "a": "Pricing:\n- **Beginner builds (weeks 1 to 4) and the community:** free for every member\n- **Intermediate:** ₦8,000 (normally ₦12,000) for 60 days\n- **Expert:** ₦10,000 (normally ₦20,000) for 60 days\n- **Learn automation course:** not open yet\n- **Hosted n8n:** ₦3,000/month, first 30 days free\n\nA plan unlocks its own level's builds only (Intermediate does not include Expert). The discount is for the first 100 subscribers on the paid levels. See /pricing."
+      "a": "Pricing:\n- **Beginner builds (weeks 1 to 4) and the community:** free for every member\n- **Beginner from week 5:** ₦5,000 (normally ₦8,000) for 60 days\n- **Intermediate:** ₦8,000 (normally ₦12,000) for 60 days\n- **Expert:** ₦10,000 (normally ₦20,000) for 60 days\n- **Learn automation course:** not open yet\n- **Hosted n8n:** ₦3,000/month, first 30 days free\n\nA plan unlocks its own level's builds only (Intermediate does not include Expert). The discount is for the first 100 subscribers on the paid levels. See /pricing."
     },
     {
       "id": "levels",
@@ -222,7 +222,7 @@
         "difference between levels",
         "what level"
       ],
-      "a": "The three levels:\n- **Beginner** (free): step-by-step briefs with worked examples. Best if you are new.\n- **Intermediate** (₦8,000 / 60 days): multi-step builds where the architecture calls are yours.\n- **Expert** (₦10,000 / 60 days): open-ended, client-grade problems with minimal hand-holding.\n\nEach plan unlocks only its own level. Compare them on /pricing."
+      "a": "The three levels:\n- **Beginner** (weeks 1 to 4 free, then ₦5,000 / 60 days): step-by-step briefs with worked examples. Best if you are new.\n- **Intermediate** (₦8,000 / 60 days): multi-step builds where the architecture calls are yours.\n- **Expert** (₦10,000 / 60 days): open-ended, client-grade problems with minimal hand-holding.\n\nEach plan unlocks only its own level. Compare them on /pricing."
     },
     {
       "id": "discount",
@@ -235,7 +235,7 @@
         "promo code",
         "cheaper"
       ],
-      "a": "The first 100 subscribers on the paid levels get Intermediate at ₦8,000 (normally ₦12,000) and Expert at ₦10,000 (normally ₦20,000). Beginner is free for everyone. Once the 100 spots are gone, the prices go back to normal. See /pricing."
+      "a": "The first 100 subscribers on the paid levels get Intermediate at ₦8,000 (normally ₦12,000) and Expert at ₦10,000 (normally ₦20,000). Beginner builds for weeks 1 to 4 are free for everyone, and the Beginner plan for week 5 onwards is ₦5,000 (normally ₦8,000). Once the 100 spots are gone, the prices go back to normal. See /pricing."
     },
     {
       "id": "payment",
@@ -546,7 +546,7 @@
         "complete beginner",
         "never coded"
       ],
-      "a": "No coding experience is needed. Beginner builds are free, with a step-by-step guide on each one. A build track at /track gives you a new build each week at your own pace, and Beginner for 4 weeks is free."
+      "a": "No coding experience is needed. Beginner builds for weeks 1 to 4 are free, with a step-by-step guide on each one. A build track at /track gives you a new build each week at your own pace, and Beginner for 4 weeks is free."
     },
     {
       "id": "jobs",

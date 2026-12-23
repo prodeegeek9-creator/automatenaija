@@ -174,9 +174,10 @@
       var free = input.value === 'beginner';
       $('automateNow').textContent = input.getAttribute('data-now');
       $('automateWas').textContent = input.getAttribute('data-was');
-      $('automateNote').textContent = free ? 'Beginner, free for every member' : label + ', first-100 price';
+      $('automateNote').textContent = free ? 'Beginner weeks 1 to 4, then ₦5,000' : label + ', first-100 price';
       $('automateCtaText').textContent = free ? 'Start Beginner free' : 'Continue with ' + label;
-      // Beginner has no checkout: it is a free account.
+      // Beginner has no checkout here: weeks 1 to 4 need only a free account.
+      // The Beginner plan, for week 5 onwards, is bought inside the app.
       cta.href = free
         ? base + (base.indexOf('?') === -1 ? '?' : '&') + 'mode=signup'
         : base + (base.indexOf('?') === -1 ? '?' : '&') + 'plan=automate&level=' + encodeURIComponent(input.value);

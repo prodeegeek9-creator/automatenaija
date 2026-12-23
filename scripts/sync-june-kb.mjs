@@ -37,7 +37,7 @@ const SITE_ONLY = [
     k: ['sign up', 'signup', 'register', 'registration', 'create account', 'create an account', 'open an account',
       'join', 'how do i join', 'how can i join', 'log in', 'login', 'start free', 'get started', 'how do i start',
       'where do i start', 'account'],
-    a: "Create your free account at https://app.automatenaija.com/login, no card needed. Then:\n1. Add a clear photo of your face on /profile.\n2. Open this week's builds at /challenges. Your first build is free and never closes, and every Beginner build is free.\n\nThe Learn automation course is coming soon: after signing up, tap **Tell me when it opens** on /learn and we'll let you know the moment it does.",
+    a: "Create your free account at https://app.automatenaija.com/login, no card needed. Then:\n1. Add a clear photo of your face on /profile.\n2. Open this week's builds at /challenges. Your first build is free and never closes, and Beginner builds for weeks 1 to 4 are free.\n\nThe Learn automation course is coming soon: after signing up, tap **Tell me when it opens** on /learn and we'll let you know the moment it does.",
   },
   {
     // The Learn course is not open yet. The app's answer also offers June's
